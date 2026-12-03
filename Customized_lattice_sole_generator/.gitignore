@@ -1,0 +1,8 @@
+# Sensitive / proprietary: never commit
+*.ntop
+data/
+uploads/
+*.csv
+docs/ntop_dump*
+__pycache__/
+.venv/
