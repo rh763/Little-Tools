@@ -6,7 +6,7 @@
 文件里 Mesh_8(2076)、Mesh_4(981)、Lattice sole mesh(1180) 的 implicit 输入未连接，final Sole(2065) 没有下游。
 截图：打开 notebook，点 **Mesh_8** 和 **Lattice sole mesh**，截它们的输入面板（Implicit Body 一栏接了什么）。另外说明：**打印用的 STL 是哪个节点导出的、分辨率多少**。
 
-## Q2 TPMS 类型
+## Q2 TPMS 类型（幻灯片已说明是 Gyroid 壳，仅剩 bool 含义）
 截图：输入 **unit cell_TPMS**（notebook 输入 13）展开：TPMS Type、Permutation、以及那个 bool 的名字和值。
 
 ## Q3 Cell map 原点
@@ -40,7 +40,7 @@
 
 另外读：**Warp Cell Map 效果**——在点 #1(底)和 #5 附近实测一个晶胞周期（mm），以建立 size 场→实际周期的映射。
 
-## Q7 solid 与 edge 对齐
+## Q7 solid 与 edge 对齐 —— 已解决（Box 里两个 STL 包围盒对角线 310.64 / 310.63 mm，一致），无需再答
 Sole_solid 和 Sole_shell 两个 .implicit 的原始 bbox（min/max）是否相同？截 **Sole_edge_matched (2060)** 与 **Sole_solid_matched (239)** 的 bounding box 属性。若能：把 Sole_edge_matched 导出为 STL（我无法解码 implicit）。
 
 ## Q8 默认值是否就是打印用的参数
@@ -51,3 +51,9 @@ Sole_solid 和 Sole_shell 两个 .implicit 的原始 bbox（min/max）是否相�
 
 ## 最终需要你导出（仅在能运行 nTop 时）
 final Sole 的 STL（0.8 mm 预览即可），并记录 nTop 版本（文件内嵌头：5.52.2）。
+
+## Q10（新）压力数据
+resources/Pressure map/260810_B2_2_AVG30-90.csv 只有汇总统计，没有逐传感器压力值。最终要用的是 AVG30-60（存档用的，峰 264.64）还是 AVG30-90（峰 127.1）？若是后者，请重新导出含逐传感器值（Frame 行 + S_r_c 列）的 XSensor CSV，或给出转换脚本 xsensor_to_ntop.py。
+
+## Q11（新）vertical thickness
+幻灯片 TPMS 最佳结果写 vertical 厚度 0.75 mm，存档默认是 1.0 mm（Graph 预设值）。最终打印的 gyroid 用的是哪个？

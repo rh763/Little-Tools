@@ -144,7 +144,7 @@ fwu  = clamp(q - u, 0, 100)
 `sole_solid_matched_mesh_main399_0p5mm.stl`（105.5×258.8×32.3 mm，x −13.0…92.4，y −20.0…238.8，z ±16.1），`sole_remeshed_main407_5mm.stl`，`foot_main1105_bare_foot_example_as_imported.stl`（OBJ 数值按 mm 导入，实际 ~cm 尺度，仅为参考）。均 0 异常边（每条边正好 2 个面），缓存网格格式由本次解析（四边形/三角形）。
 
 **鞋底配准变换（顺序）[F]**，p = 压力点图 bbox 中心 = (36.94, 110.82, 0) mm：
-1. translate(−Sole_solid.bbox.centroid)（边框同；注意只有 Sole_edge 链显式做了这一步 2047/2048；solid 链的 translate 在 200/201 同样存在）
+1. translate(−自身 bbox 中心)（solid 链 200/201，edge 链 2047/2048，相同）
 2. mirror 过原点、法线 +X (219)
 3. scale r，about p；r = |diag(pressure map bbox)| / |diag(sole bbox)|（223；边框用自己的 bbox 比 2053）
 4. scale 1.2 (Match scale factor)，about p
@@ -168,6 +168,9 @@ fwu  = clamp(q - u, 0, 100)
 
 ## H. 验证（未执行）
 未运行 nTop，没有 STL/采样 CSV。请见 QUESTIONS_FOR_USER.md 的采样清单。
+
+## I. 补充（来自幻灯片/报告/Box）
+见 `WORKFLOW_AND_PARAMETER_INTENT.md`。要点：TPMS=Gyroid 壳；原始鞋底 STL 在 Box（对角线 310.64 mm，印证配准公式，solid/edge 包围盒一致）；新 CSV `AVG30-90` 只有汇总行；存档 vertical thickness 1.0 与幻灯片 TPMS 预设 0.75 不一致。
 
 ## 附：交付文件
 - `node_graph.json`：327 个节点 + 连接 + 叶子 + 16 个 notebook 输入的默认值
