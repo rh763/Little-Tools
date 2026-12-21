@@ -1,8 +1,6 @@
-# Sensitive / proprietary: never commit
-*.ntop
-data/
+# Reference .ntop files, CSV files, and data/ may be tracked.
+# Keep runtime uploads, generated dumps, and local Python files out of Git.
 uploads/
-*.csv
 docs/ntop_dump*
 __pycache__/
 .venv/
