@@ -1,0 +1,7488 @@
+{
+ "source_file": "resources/260805_customize lattice sole.ntop",
+ "format": "ntop container: sections turhe/main/inp0-15/cache/...; main.fn=node graph, main.index=leaf values; inpN = notebook-input defaults",
+ "app_version_from_embedded_implicit_header": "nTop 5.52.2 (schema 2.7), timestamp 2026-08-11T06:49:55Z",
+ "notebook_inputs": [
+  {
+   "modelInputIdx": 0,
+   "name": "Cell Size",
+   "type": "vector",
+   "description": "$markdown-enabled$ð©UNIT CELL SIZE CONTROL",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Cell Size",
+     "func": "core.var<vector>"
+    },
+    {
+     "id": 142,
+     "name": "Vector_anon_14",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "142",
+     "type": "vector",
+     "value": {
+      "units": {
+       "length": 1
+      },
+      "value": [
+       {
+        "isFinite": true,
+        "val": 0.015
+       },
+       {
+        "isFinite": true,
+        "val": 0.015
+       },
+       {
+        "isFinite": true,
+        "val": 0.015
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 1,
+   "name": "thickness_min",
+   "type": "real",
+   "description": "$markdown-enabled$ð©THICKNESS CONTROL\n\n(All values need mechanical test data)\ngraph unit cell (1.25mm ~ 3.5mm) max 2.5, vertial 1\nTPMS unit cell (0.75 mm ~ 2.5mm) max 1.75, vertical 0.75\n",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "thickness_min",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 114,
+     "name": "Scalar_anon_7",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "114",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.00075
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 2,
+   "name": "thickness_max",
+   "type": "real",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "thickness_max",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 114,
+     "name": "Scalar_anon_5",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "114",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.0025
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 3,
+   "name": "Vertical thick gradient",
+   "type": "real",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Vertical thick gradient",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 109,
+     "name": "Scalar_anon_4",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "109",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.001
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 4,
+   "name": "Cell Size factor_min",
+   "type": "real",
+   "description": "$markdown-enabled$ð©CELL SIZE CONTROL\n\nsmaller factor = bigger cell = top & low pressure\nbigger factor = smaller cell = bottom & high pressure\n\ngraph unit cell (1 ~ 3) max 2, vertical 1\nTPMS (1 ~2.5) max 1.75, vertical 0.75",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Cell Size factor_min",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 102,
+     "name": "Scalar_anon_345",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "102",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {},
+      "val": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 5,
+   "name": "Cell Size factor_max",
+   "type": "real",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Cell Size factor_max",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 112,
+     "name": "Scalar_anon_7",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "112",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {},
+      "val": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 6,
+   "name": "vertical size gradient",
+   "type": "real",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "vertical size gradient",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 109,
+     "name": "Scalar_anon_4",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "109",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.00125
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 7,
+   "name": "pressure map",
+   "type": "real_point_map",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "pressure map",
+     "func": "core.var<real_point_map>"
+    },
+    {
+     "id": 103,
+     "name": "Length Unit Enum_anon_39",
+     "func": ""
+    },
+    {
+     "id": 104,
+     "name": "Scalar Point Map_1",
+     "func": "import_real_point_map<file_path,unit_length_enum,real_field>"
+    },
+    {
+     "id": 119,
+     "name": "Path_anon_6",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "103",
+     "type": "unit_length_enum",
+     "value": {
+      "id": "mm"
+     }
+    },
+    {
+     "id": "119",
+     "type": "file_path",
+     "value": {
+      "val": "C:/Users/labadmin/Box/RA WORK/Thesis/Process Files/reference files/260810_B2_2_AVG30-60.csv"
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 8,
+   "name": "Ulcer 1 position",
+   "type": "point",
+   "description": "$markdown-enabled$ð©ULCER CONTROL\n\nPosition: change only x & y value, or drag to move. if more than 1, duplicate position block.",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Ulcer 1 position",
+     "func": "core.var<point>"
+    },
+    {
+     "id": 108,
+     "name": "Point_anon_7",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "108",
+     "type": "point",
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.042754948139190674
+      },
+      {
+       "isFinite": true,
+       "val": 0.16526374220848083
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 9,
+   "name": "Ulcer hole Radius",
+   "type": "real",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Ulcer hole Radius",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 104,
+     "name": "Scalar_anon_5",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "104",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.015
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 10,
+   "name": "ulcer support radius +",
+   "type": "real",
+   "description": "$markdown-enabled$range 0-15(>15 no error, just look weird), larger value = larger gradience edge around ulcer circle",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "ulcer support radius +",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 106,
+     "name": "Scalar_anon_7",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "106",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {
+       "length": 1
+      },
+      "val": 0.015
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 11,
+   "name": "ulcer softness depth",
+   "type": "real",
+   "description": "$markdown-enabled$range -20~20, smaller value = lighter depth gradient",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "ulcer softness depth",
+     "func": "core.var<real>"
+    },
+    {
+     "id": 102,
+     "name": "Scalar_anon_755",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "102",
+     "type": "real",
+     "value": {
+      "isFinite": true,
+      "units": {},
+      "val": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 12,
+   "name": "unit cell_strut",
+   "type": "unit_cell_1",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "unit cell_strut",
+     "func": "core.var<unit_cell_1>"
+    },
+    {
+     "id": 102,
+     "name": "Permutation Enum_anon_142",
+     "func": ""
+    },
+    {
+     "id": 103,
+     "name": "1 Parameter Unit Cell_0",
+     "func": "graph_unit_cell<volumetric_rule,permutation_enum>"
+    },
+    {
+     "id": 104,
+     "name": "Volumetric Rule_anon_0",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "102",
+     "type": "permutation_enum",
+     "value": {
+      "enum": 0
+     }
+    },
+    {
+     "id": "104",
+     "type": "volumetric_rule",
+     "value": {
+      "id": "bb58ebd5-978a-4448-95c8-99092d5643fe"
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 13,
+   "name": "unit cell_TPMS",
+   "type": "unit_cell_1",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "unit cell_TPMS",
+     "func": "core.var<unit_cell_1>"
+    },
+    {
+     "id": 102,
+     "name": "Permutation Enum_anon_385",
+     "func": ""
+    },
+    {
+     "id": 104,
+     "name": "1 Parameter Unit Cell_0",
+     "func": "tpms_unit_cell_1<tpms_enum,permutation_enum,bool>[1.1.0]"
+    },
+    {
+     "id": 111,
+     "name": "Bool_anon_6",
+     "func": ""
+    },
+    {
+     "id": 114,
+     "name": "TPMS Enum_anon_8",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "102",
+     "type": "permutation_enum",
+     "value": {
+      "enum": 0
+     }
+    },
+    {
+     "id": "111",
+     "type": "bool",
+     "value": {
+      "val": false
+     }
+    },
+    {
+     "id": "114",
+     "type": "tpms_enum",
+     "value": {
+      "enum": 0
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 14,
+   "name": "Sole_solid",
+   "type": "implicit",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Sole_solid",
+     "func": "core.var<implicit>"
+    },
+    {
+     "id": 102,
+     "name": "Implicit Body_18",
+     "func": "import_implicit<file_path>"
+    },
+    {
+     "id": 103,
+     "name": "File Path_anon_0",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "103",
+     "type": "file_path",
+     "value": {
+      "val": "C:/Users/labadmin/Box/RA WORK/Thesis/Process Files/Sole Model/260805_Sole.implicit"
+     }
+    }
+   ]
+  },
+  {
+   "modelInputIdx": 15,
+   "name": "Sole_edge",
+   "type": "implicit",
+   "description": "",
+   "stored_default_graph": [
+    {
+     "id": 100,
+     "name": "root",
+     "func": "core.group<any>"
+    },
+    {
+     "id": 101,
+     "name": "Sole_edge",
+     "func": "core.var<implicit>"
+    },
+    {
+     "id": 103,
+     "name": "Implicit Body_21",
+     "func": "import_implicit<file_path>"
+    },
+    {
+     "id": 104,
+     "name": "File Path_anon_0",
+     "func": ""
+    }
+   ],
+   "stored_default_leaves": [
+    {
+     "id": "104",
+     "type": "file_path",
+     "value": {
+      "val": "C:/Users/labadmin/Box/RA WORK/Thesis/Process Files/Sole Model/260805_Sole shell.implicit"
+     }
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": 100,
+   "name": "root",
+   "func": "core.group<any>",
+   "type": "group",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1987,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 944,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 959,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 2113,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 2122,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 2126,
+     "kind": "node"
+    },
+    {
+     "slot": 6,
+     "instanceId": 239,
+     "kind": "node"
+    },
+    {
+     "slot": 7,
+     "instanceId": 2060,
+     "kind": "node"
+    },
+    {
+     "slot": 8,
+     "instanceId": 1121,
+     "kind": "node"
+    },
+    {
+     "slot": 9,
+     "instanceId": 1690,
+     "kind": "node"
+    },
+    {
+     "slot": 10,
+     "instanceId": 1178,
+     "kind": "node"
+    },
+    {
+     "slot": 11,
+     "instanceId": 416,
+     "kind": "node"
+    },
+    {
+     "slot": 12,
+     "instanceId": 925,
+     "kind": "node"
+    },
+    {
+     "slot": 13,
+     "instanceId": 475,
+     "kind": "node"
+    },
+    {
+     "slot": 14,
+     "instanceId": 480,
+     "kind": "node"
+    },
+    {
+     "slot": 15,
+     "instanceId": 957,
+     "kind": "node"
+    },
+    {
+     "slot": 16,
+     "instanceId": 1511,
+     "kind": "node"
+    },
+    {
+     "slot": 17,
+     "instanceId": 926,
+     "kind": "node"
+    },
+    {
+     "slot": 18,
+     "instanceId": 1357,
+     "kind": "node"
+    },
+    {
+     "slot": 19,
+     "instanceId": 927,
+     "kind": "node"
+    },
+    {
+     "slot": 20,
+     "instanceId": 1365,
+     "kind": "node"
+    },
+    {
+     "slot": 21,
+     "instanceId": 2007,
+     "kind": "node"
+    },
+    {
+     "slot": 22,
+     "instanceId": 1708,
+     "kind": "node"
+    },
+    {
+     "slot": 23,
+     "instanceId": 928,
+     "kind": "node"
+    },
+    {
+     "slot": 24,
+     "instanceId": 911,
+     "kind": "node"
+    },
+    {
+     "slot": 25,
+     "instanceId": 498,
+     "kind": "node"
+    },
+    {
+     "slot": 26,
+     "instanceId": 632,
+     "kind": "node"
+    },
+    {
+     "slot": 27,
+     "instanceId": 877,
+     "kind": "node"
+    },
+    {
+     "slot": 28,
+     "instanceId": 2065,
+     "kind": "node"
+    },
+    {
+     "slot": 29,
+     "instanceId": 988,
+     "kind": "node"
+    },
+    {
+     "slot": 30,
+     "instanceId": 2078,
+     "kind": "node"
+    },
+    {
+     "slot": 31,
+     "instanceId": 357,
+     "kind": "node"
+    },
+    {
+     "slot": 32,
+     "instanceId": 370,
+     "kind": "node"
+    },
+    {
+     "slot": 33,
+     "instanceId": 1103,
+     "kind": "node"
+    },
+    {
+     "slot": 34,
+     "instanceId": 1095,
+     "kind": "node"
+    },
+    {
+     "slot": 35,
+     "instanceId": 1102,
+     "kind": "node"
+    },
+    {
+     "slot": 36,
+     "instanceId": 1179,
+     "kind": "node"
+    },
+    {
+     "slot": 37,
+     "instanceId": 1180,
+     "kind": "node"
+    },
+    {
+     "slot": 38,
+     "instanceId": 1088,
+     "kind": "node"
+    },
+    {
+     "slot": 39,
+     "instanceId": 1030,
+     "kind": "node"
+    },
+    {
+     "slot": 40,
+     "instanceId": 1033,
+     "kind": "node"
+    },
+    {
+     "slot": 41,
+     "instanceId": 1186,
+     "kind": "node"
+    },
+    {
+     "slot": 42,
+     "instanceId": 1076,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 145,
+   "name": "Scalar Field_3",
+   "func": "field_from_point_map<real_point_map,point_cloud_interpolation_v110_enum>[1.1.0]",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7
+    },
+    {
+     "slot": 1,
+     "instanceId": 368,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 200,
+   "name": "Any_0",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 14
+    },
+    {
+     "slot": 1,
+     "instanceId": 201,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 201,
+   "name": "result_0",
+   "func": "multiply<real,vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 202,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 14,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 202,
+   "name": "Scalar_anon_47",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "202",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -1.0
+    }
+   }
+  },
+  {
+   "id": 216,
+   "name": "Point_anon_0",
+   "func": null,
+   "type": "point",
+   "inputs": [],
+   "leaf": {
+    "id": "216",
+    "type": "point",
+    "value": [
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 218,
+   "name": "Plane_2",
+   "func": "plane_from_normal<point,vector>[1.1.0]",
+   "type": "plane",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 216,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 1,
+     "instanceId": 221,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 219,
+   "name": "Implicit Body_0",
+   "func": "mirror_body<implicit,plane>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 200,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 218,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 221,
+   "name": "Vector_anon_49",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "221",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 222,
+   "name": "Any_1",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 219,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 223,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 223,
+   "name": "result_1",
+   "func": "divide<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "bounding box",
+      "diagonal",
+      "length"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 14,
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "bounding box",
+      "span",
+      "length"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 225,
+   "name": "Any_2",
+   "func": "rotate<spatial3d,point,vector,real>[1.1.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2124,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    },
+    {
+     "slot": 2,
+     "instanceId": 227,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 2113,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 227,
+   "name": "Vector_anon_52",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "227",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 232,
+   "name": "Any_3",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 222,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2122,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 239,
+   "name": "Sole_solid_matched",
+   "func": "core.var<implicit>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 225,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 279,
+   "name": "Permutation Enum_anon_5",
+   "func": null,
+   "type": "permutation_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "279",
+    "type": "permutation_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 280,
+   "name": "Vector_anon_7",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "280",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 282,
+   "name": "Lattice_1",
+   "func": "ntoptoolkits.shared.infill_volume_lattice<implicit,vector,volumetric_rule,permutation_enum,vector,real_field,bool>[2.0.0]",
+   "type": "lattice_body",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 0
+    },
+    {
+     "slot": 2,
+     "instanceId": 284,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 279,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 4,
+     "instanceId": 280,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 5,
+     "instanceId": 498,
+     "kind": "node"
+    },
+    {
+     "slot": 6,
+     "instanceId": 285,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 284,
+   "name": "Volumetric Rule_anon_97",
+   "func": null,
+   "type": "volumetric_rule",
+   "inputs": [],
+   "leaf": {
+    "id": "284",
+    "type": "volumetric_rule",
+    "value": {
+     "id": "bb58ebd5-978a-4448-95c8-99092d5643fe"
+    }
+   }
+  },
+  {
+   "id": 285,
+   "name": "Bool_anon_98",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "285",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 286,
+   "name": "Scalar Field_4",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1708,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1773,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 845,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 1
+    },
+    {
+     "slot": 4,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 2
+    },
+    {
+     "slot": 5,
+     "instanceId": 292,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 292,
+   "name": "Continuity Enum_anon_104",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "292",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 311,
+   "name": "Blending Side Enum_anon_121",
+   "func": null,
+   "type": "blending_side_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "311",
+    "type": "blending_side_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 312,
+   "name": "Scalar Field_5",
+   "func": "smoothen_field<real_field,real,integer,interpolation_enum,bounding_box,blending_side_enum>[1.3.0]",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 286,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 431,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1774,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 366,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box"
+     ]
+    },
+    {
+     "slot": 5,
+     "instanceId": 311,
+     "kind": "node",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 354,
+   "name": "integer_anon_18",
+   "func": null,
+   "type": "integer",
+   "inputs": [],
+   "leaf": {
+    "id": "354",
+    "type": "integer",
+    "value": {
+     "val": 1
+    }
+   }
+  },
+  {
+   "id": 355,
+   "name": "Bool_anon_0",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "355",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 357,
+   "name": "Lattice_5",
+   "func": "ntoptoolkits.shared.infill_delaunay_lattice<implicit,real_field,volume_lattice_enum,integer,real_field,bool,bool>[2.0.0]",
+   "type": "lattice_body",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 528,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 359,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 354,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 4,
+     "instanceId": 498,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 355,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 6,
+     "instanceId": 369,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 359,
+   "name": "Volume Lattice Enum_anon_149",
+   "func": null,
+   "type": "volume_lattice_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "359",
+    "type": "volume_lattice_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 366,
+   "name": "Interpolation Enum_anon_156",
+   "func": null,
+   "type": "interpolation_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "366",
+    "type": "interpolation_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 368,
+   "name": "Point Cloud Interpolation Enum_anon_158",
+   "func": null,
+   "type": "point_cloud_interpolation_v110_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "368",
+    "type": "point_cloud_interpolation_v110_enum",
+    "value": {
+     "enum": 2
+    }
+   }
+  },
+  {
+   "id": 369,
+   "name": "Bool_anon_159",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "369",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 370,
+   "name": "lattice 1",
+   "func": "core.var<lattice_body>",
+   "type": "lattice_body",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 282,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 397,
+   "name": "Bool_anon_183",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "397",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 399,
+   "name": "Mesh_2",
+   "func": "implicit_to_mesh<implicit,real,real,bool,bool>[2.5.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 400,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 401,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 397,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 4,
+     "instanceId": 402,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 400,
+   "name": "Scalar_anon_185",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "400",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0005
+    }
+   }
+  },
+  {
+   "id": 401,
+   "name": "Scalar_anon_186",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "401",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0004
+    }
+   }
+  },
+  {
+   "id": 402,
+   "name": "Bool_anon_187",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "402",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 403,
+   "name": "Scalar_anon_188",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "403",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.5235987755982988
+    }
+   }
+  },
+  {
+   "id": 404,
+   "name": "Scalar_anon_189",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "404",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 2.0
+    }
+   }
+  },
+  {
+   "id": 405,
+   "name": "Scalar_anon_190",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "405",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.7853981633974483
+    }
+   }
+  },
+  {
+   "id": 406,
+   "name": "Scalar_anon_191",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "406",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 407,
+   "name": "Mesh_3",
+   "func": "vki_remesh_surfmesh<mesh,real_field,surface_mesh_shape_enum,real,real,real,real,real,real,list<point>>[1.2.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 399,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 417,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 418,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 403,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 4,
+     "instanceId": 404,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 5,
+     "instanceId": 405,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 6,
+     "instanceId": 406,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 7,
+     "instanceId": 0,
+     "kind": "default_node_0",
+     "is_default_flag": true
+    },
+    {
+     "slot": 8,
+     "instanceId": 0,
+     "kind": "default_node_0",
+     "is_default_flag": true
+    },
+    {
+     "slot": 9,
+     "instanceId": 0,
+     "kind": "default_node_0",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 416,
+   "name": "Lattice_7",
+   "func": "lattice_body_from_surface_mesh<mesh,surface_lattice_enum,real_field>",
+   "type": "lattice_body",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 407,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 419,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 420,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 417,
+   "name": "Scalar_anon_198",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "417",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.005
+    }
+   }
+  },
+  {
+   "id": 418,
+   "name": "Surface Mesh Shape Enum_anon_199",
+   "func": null,
+   "type": "surface_mesh_shape_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "418",
+    "type": "surface_mesh_shape_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 419,
+   "name": "Surface Lattice Enum_anon_200",
+   "func": null,
+   "type": "surface_lattice_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "419",
+    "type": "surface_lattice_enum",
+    "value": {
+     "enum": 3
+    }
+   }
+  },
+  {
+   "id": 420,
+   "name": "Scalar_anon_201",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "420",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0015
+    }
+   }
+  },
+  {
+   "id": 431,
+   "name": "Scalar_anon_207",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "431",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.005
+    }
+   }
+  },
+  {
+   "id": 452,
+   "name": "result_2",
+   "func": "square<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1816,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 475,
+   "name": "ver_base",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 452,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 480,
+   "name": "vertical Field_1_thickness",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1860,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 494,
+   "name": "result_5",
+   "func": "add<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 480,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 312,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 498,
+   "name": "final field_thickness",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 494,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 528,
+   "name": "Scalar_anon_267",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "528",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.008
+    }
+   }
+  },
+  {
+   "id": 535,
+   "name": "Bool_anon_53",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "535",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 536,
+   "name": "Bool_anon_54",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "536",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 537,
+   "name": "Bool_anon_55",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "537",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 538,
+   "name": "Cell Map_0",
+   "func": "warp_cell_map<cell_map,real_field,real_field,real_field,bool,bool,bool>",
+   "type": "cell_map",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 539,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 901,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 902,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 767,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 535,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 5,
+     "instanceId": 536,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 6,
+     "instanceId": 537,
+     "kind": "node",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 539,
+   "name": "Cell Map_1",
+   "func": "rectangular_cell_map<implicit,vector,frame>[1.1.0]",
+   "type": "cell_map",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 887,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 0
+    },
+    {
+     "slot": 2,
+     "instanceId": 0,
+     "kind": "default_node_0",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 575,
+   "name": "Scalar Field_10",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1708,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1780,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1767,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 4
+    },
+    {
+     "slot": 4,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 5
+    },
+    {
+     "slot": 5,
+     "instanceId": 582,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 582,
+   "name": "Continuity Enum_anon_77",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "582",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 631,
+   "name": "Lattice_9",
+   "func": "periodic_lattice_body<unit_cell_1,cell_map,real_field>",
+   "type": "lattice_body",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 13
+    },
+    {
+     "slot": 1,
+     "instanceId": 632,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 498,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 632,
+   "name": "final cell map_size",
+   "func": "core.var<cell_map>",
+   "type": "cell_map",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 538,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 766,
+   "name": "result_13",
+   "func": "divide<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 480,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 778,
+     "kind": "node",
+     "expression": "-1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 767,
+   "name": "result_14",
+   "func": "multiply<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 766,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 886,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 775,
+   "name": "Scalar_anon_246",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "775",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 776,
+   "name": "Implicit Body List_0",
+   "func": "core.list<implicit>",
+   "type": "list<implicit>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 631,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 239,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 777,
+   "name": "Implicit Body_3",
+   "func": "boolean_intersect<blend_enum,real_field,list<implicit>>[5.44.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 874,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 775,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 2,
+     "instanceId": 776,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 778,
+   "name": "Scalar_anon_248",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "778",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": -0.001
+    }
+   }
+  },
+  {
+   "id": 845,
+   "name": "Scalar_anon_318",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "845",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 874,
+   "name": "Blend Enum_anon_347",
+   "func": null,
+   "type": "blend_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "874",
+    "type": "blend_enum",
+    "value": {
+     "enum": 2
+    }
+   }
+  },
+  {
+   "id": 877,
+   "name": "lattice 2",
+   "func": "core.var<implicit>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 777,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 881,
+   "name": "result_15",
+   "func": "multiply<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 911,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2005,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 882,
+   "name": "result_16",
+   "func": "multiply<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 911,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2006,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 886,
+   "name": "Scalar_anon_356",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "886",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.0
+    }
+   }
+  },
+  {
+   "id": 887,
+   "name": "Any_4",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 912,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 901,
+   "name": "result_18",
+   "func": "divide<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 881,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2003,
+     "kind": "node",
+     "expression": "-1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 902,
+   "name": "result_19",
+   "func": "divide<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 882,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2004,
+     "kind": "node",
+     "expression": "-1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 908,
+   "name": "result_20",
+   "func": "add<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 909,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 957,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 909,
+   "name": "result_21",
+   "func": "multiply<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 575,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 910,
+     "kind": "node",
+     "expression": "1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 910,
+   "name": "Scalar_anon_373",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "910",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.001
+    }
+   }
+  },
+  {
+   "id": 911,
+   "name": "final field_size",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 908,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 912,
+   "name": "Scalar_anon_374",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "912",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.2
+    }
+   }
+  },
+  {
+   "id": 925,
+   "name": "Floating Comment_0",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "925",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 926,
+   "name": "Floating Comment_1",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "926",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 927,
+   "name": "Floating Comment_2",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "927",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 928,
+   "name": "Floating Comment_3",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "928",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 943,
+   "name": "result_23",
+   "func": "multiply<vector,real>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 0
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 4
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 944,
+   "name": "cell size min",
+   "func": "core.var<vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 943,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 957,
+   "name": "vertical Field_2_Size",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1849,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 958,
+   "name": "result_25",
+   "func": "multiply<vector,real>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 0
+    },
+    {
+     "slot": 1,
+     "instanceId": 966,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 959,
+   "name": "cell size max",
+   "func": "core.var<vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 958,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 966,
+   "name": "result_26",
+   "func": "add<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 5
+    },
+    {
+     "slot": 1,
+     "instanceId": 969,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 969,
+   "name": "result_27",
+   "func": "divide<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 6
+    },
+    {
+     "slot": 1,
+     "instanceId": 970,
+     "kind": "node",
+     "expression": "1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 970,
+   "name": "Scalar_anon_396",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "970",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.001
+    }
+   }
+  },
+  {
+   "id": 979,
+   "name": "Bool_anon_400",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "979",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 981,
+   "name": "Mesh_4",
+   "func": "implicit_to_mesh<implicit,real,real,bool,bool>[2.5.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2082,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2083,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 979,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 4,
+     "instanceId": 986,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 986,
+   "name": "Bool_anon_405",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "986",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 987,
+   "name": "Length Unit Enum_anon_406",
+   "func": null,
+   "type": "unit_length_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "987",
+    "type": "unit_length_enum",
+    "value": {
+     "id": "mm"
+    }
+   }
+  },
+  {
+   "id": 988,
+   "name": "Mesh File Data_0",
+   "func": "export_mesh<file_path,mesh,unit_length_enum>",
+   "type": "mesh_file_data",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 981,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 987,
+     "kind": "node",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1023,
+   "name": "Scalar_anon_124",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1023",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0002
+    }
+   }
+  },
+  {
+   "id": 1024,
+   "name": "Surface Mesh Shape Enum_anon_125",
+   "func": null,
+   "type": "surface_mesh_shape_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1024",
+    "type": "surface_mesh_shape_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1025,
+   "name": "Geometric Order Enum_anon_126",
+   "func": null,
+   "type": "geometric_order_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1025",
+    "type": "geometric_order_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1026,
+   "name": "real",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1026",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.5235987755982988
+    }
+   }
+  },
+  {
+   "id": 1027,
+   "name": "integer_anon_2",
+   "func": null,
+   "type": "integer",
+   "inputs": [],
+   "leaf": {
+    "id": "1027",
+    "type": "integer",
+    "value": {
+     "val": 2
+    }
+   }
+  },
+  {
+   "id": 1028,
+   "name": "real",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1028",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.5235987755982988
+    }
+   }
+  },
+  {
+   "id": 1029,
+   "name": "FE Mesh_3",
+   "func": "ntoptoolkits.design_analysis.fe_shell_mesh<mesh,real_field,surface_mesh_shape_enum,geometric_order_enum,real,real,real>[1.2.0]",
+   "type": "fe_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1180,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1023,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1024,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1025,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1026,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1027,
+     "kind": "node"
+    },
+    {
+     "slot": 6,
+     "instanceId": 1028,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1030,
+   "name": "Sole fe shell mesh",
+   "func": "core.var<list<fe_mesh>>",
+   "type": "list<fe_mesh>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1029,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1031,
+   "name": "Geometric Order Enum_anon_168",
+   "func": null,
+   "type": "geometric_order_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1031",
+    "type": "geometric_order_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1032,
+   "name": "FE Mesh_7",
+   "func": "fe_volume_mesh<volume_mesh,geometric_order_enum>",
+   "type": "fe_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1088,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1031,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1033,
+   "name": "Sole fe volume mesh 1",
+   "func": "core.var<fe_mesh>",
+   "type": "fe_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1032,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1042,
+   "name": "Point_anon_0",
+   "func": null,
+   "type": "point",
+   "inputs": [],
+   "leaf": {
+    "id": "1042",
+    "type": "point",
+    "value": [
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 1043,
+   "name": "Vector_anon_1",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1043",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1044,
+   "name": "Vector_anon_2",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1044",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1045,
+   "name": "Frame_1",
+   "func": "frame<point,vector,vector>",
+   "type": "frame",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1042,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1043,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1044,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1046,
+   "name": "FE Model_1",
+   "func": "ntoptoolkits.design_analysis.fe_solid_model<fe_mesh,material,frame>",
+   "type": "fe_model",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1102,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1045,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1047,
+   "name": "FE Boundary Enum_anon_190",
+   "func": null,
+   "type": "fe_boundary_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1047",
+    "type": "fe_boundary_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1053,
+   "name": "Bool_anon_67",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "1053",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 1054,
+   "name": "Scalar_anon_68",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1054",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 1e-06
+    }
+   }
+  },
+  {
+   "id": 1055,
+   "name": "FE Boundary_2",
+   "func": "fe_boundary_by_implicit<fe_mesh,fe_boundary_enum,implicit,bool,real,text>[5.52.0]",
+   "type": "fe_boundary",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1033,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1047,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1121,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1053,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1054,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 0,
+     "kind": "default_node_0"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1056,
+   "name": "Vector_anon_162",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1056",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1,
+      "mass": 1,
+      "time": -2
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": -1.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1057,
+   "name": "Force_1",
+   "func": "force<boundary,vector,frame>",
+   "type": "force",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1055,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1056,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 0,
+     "kind": "default_node_0"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1058,
+   "name": "FE Boundary Enum_anon_160",
+   "func": null,
+   "type": "fe_boundary_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1058",
+    "type": "fe_boundary_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1063,
+   "name": "Box_4",
+   "func": "box<point,real,real,real>",
+   "type": "box",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": 1176,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "length"
+     ]
+    },
+    {
+     "slot": 3,
+     "instanceId": 1173,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1064,
+   "name": "Bool_anon_148",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "1064",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 1065,
+   "name": "Scalar_anon_149",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1065",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 1e-06
+    }
+   }
+  },
+  {
+   "id": 1066,
+   "name": "FE Boundary_3",
+   "func": "fe_boundary_by_implicit<fe_mesh,fe_boundary_enum,implicit,bool,real,text>[5.52.0]",
+   "type": "fe_boundary",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1033,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1058,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1178,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1064,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1065,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 0,
+     "kind": "default_node_0"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1067,
+   "name": "Scalar_anon_142",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1067",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1068,
+   "name": "Scalar_anon_143",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1068",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1069,
+   "name": "Scalar_anon_144",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1069",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1070,
+   "name": "Scalar_anon_145",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1070",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1071,
+   "name": "Scalar_anon_146",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1071",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1072,
+   "name": "Scalar_anon_147",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1072",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1073,
+   "name": "Restraint_1",
+   "func": "displacement_restraint<boundary,real,real,real,real,real,real,frame>",
+   "type": "restraint",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1066,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1067,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1068,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1069,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1070,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1071,
+     "kind": "node"
+    },
+    {
+     "slot": 6,
+     "instanceId": 1072,
+     "kind": "node"
+    },
+    {
+     "slot": 7,
+     "instanceId": 0,
+     "kind": "default_node_0"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1074,
+   "name": "Boundary Condition List_1",
+   "func": "core.list<boundary_condition>",
+   "type": "list<boundary_condition>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1057,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1073,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1075,
+   "name": "Static Structural Result_1",
+   "func": "static_analysis<fe_model,list<boundary_condition>>",
+   "type": "analysis_result",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1046,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1074,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1076,
+   "name": "Sim_Lattice Sole",
+   "func": "core.var<analysis_result>",
+   "type": "analysis_result",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1075,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1079,
+   "name": "Mesh_6",
+   "func": "implicit_to_mesh<implicit,real,real,bool,bool>[2.5.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1082,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1083,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1086,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1085,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1080,
+   "name": "Scalar_anon_87",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1080",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 2.0
+    }
+   }
+  },
+  {
+   "id": 1081,
+   "name": "Volume Mesh_3",
+   "func": "vki_volume_mesh<mesh,real_field,real,list<point>>[1.2.0]",
+   "type": "volume_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1180,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1087,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1080,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 3,
+     "instanceId": 0,
+     "kind": "default_node_0",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1082,
+   "name": "Scalar_anon_88",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1082",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0003
+    }
+   }
+  },
+  {
+   "id": 1083,
+   "name": "Scalar_anon_89",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1083",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0003
+    }
+   }
+  },
+  {
+   "id": 1085,
+   "name": "Bool_anon_91",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "1085",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 1086,
+   "name": "Bool_anon_92",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "1086",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 1087,
+   "name": "Scalar_anon_93",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1087",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0003
+    }
+   }
+  },
+  {
+   "id": 1088,
+   "name": "Lattice Sole volume mesh",
+   "func": "core.var<volume_mesh>",
+   "type": "volume_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1081,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1089,
+   "name": "Scalar_anon_164",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1089",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": -1,
+      "mass": 1,
+      "time": -2
+     },
+     "val": 2800000000.0
+    }
+   }
+  },
+  {
+   "id": 1090,
+   "name": "Scalar_anon_163",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1090",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.33
+    }
+   }
+  },
+  {
+   "id": 1091,
+   "name": "Isotropic Linear Elastic Property_0",
+   "func": "isotropic_elastic_property<real_field,real_field>",
+   "type": "isotropic_elastic_property",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1089,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1090,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1092,
+   "name": "Isotropic Material Property List_0",
+   "func": "core.list<isotropic_material_property>",
+   "type": "list<isotropic_material_property>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1091,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1093,
+   "name": "Scalar_anon_32",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1093",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": -3,
+      "mass": 1
+     },
+     "val": 1250.0
+    }
+   }
+  },
+  {
+   "id": 1094,
+   "name": "Isotropic Material_0",
+   "func": "isotropic_material<list<isotropic_material_property>,real_field>",
+   "type": "isotropic_material",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1092,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1093,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1095,
+   "name": "PLA (FFF)",
+   "func": "core.var<isotropic_material>",
+   "type": "isotropic_material",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1094,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1096,
+   "name": "Scalar_anon_165",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1096",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": -1,
+      "mass": 1,
+      "time": -2
+     },
+     "val": 10000000.0
+    }
+   }
+  },
+  {
+   "id": 1097,
+   "name": "Scalar_anon_166",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1097",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.48
+    }
+   }
+  },
+  {
+   "id": 1098,
+   "name": "Isotropic Linear Elastic Property_1",
+   "func": "isotropic_elastic_property<real_field,real_field>",
+   "type": "isotropic_elastic_property",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1096,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1097,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1099,
+   "name": "Isotropic Material Property List_1",
+   "func": "core.list<isotropic_material_property>",
+   "type": "list<isotropic_material_property>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1098,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1100,
+   "name": "Scalar_anon_167",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1100",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": -3,
+      "mass": 1
+     },
+     "val": 1140.0
+    }
+   }
+  },
+  {
+   "id": 1101,
+   "name": "Isotropic Material_1",
+   "func": "isotropic_material<list<isotropic_material_property>,real_field>",
+   "type": "isotropic_material",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1099,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1100,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1102,
+   "name": "TPU 90A (SLS)",
+   "func": "core.var<isotropic_material>",
+   "type": "isotropic_material",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1101,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1103,
+   "name": "Floating Comment_4",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "1103",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 1104,
+   "name": "Length Unit Enum_anon_94",
+   "func": null,
+   "type": "unit_length_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1104",
+    "type": "unit_length_enum",
+    "value": {
+     "id": "mm"
+    }
+   }
+  },
+  {
+   "id": 1105,
+   "name": "Mesh_7",
+   "func": "import_mesh<file_path,unit_length_enum>[1.1.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1106,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1104,
+     "kind": "node",
+     "is_default_flag": true
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1106,
+   "name": "File Path_anon_95",
+   "func": null,
+   "type": "file_path",
+   "inputs": [],
+   "leaf": {
+    "id": "1106",
+    "type": "file_path",
+    "value": {
+     "val": "C:/Users/labadmin/Box/Per_Course/2026 Spring/3D print Class/model/reference files/bare foot example.obj"
+    }
+   }
+  },
+  {
+   "id": 1107,
+   "name": "Scalar_anon_47",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1107",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -1.0
+    }
+   }
+  },
+  {
+   "id": 1108,
+   "name": "result_28",
+   "func": "multiply<real,vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1107,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1122,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1109,
+   "name": "Any_5",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1122,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1108,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1110,
+   "name": "Point_anon_0",
+   "func": null,
+   "type": "point",
+   "inputs": [],
+   "leaf": {
+    "id": "1110",
+    "type": "point",
+    "value": [
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 1112,
+   "name": "Plane_3",
+   "func": "plane_from_normal<point,vector>[1.1.0]",
+   "type": "plane",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1110,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1124,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1113,
+   "name": "Implicit Body_4",
+   "func": "mirror_body<implicit,plane>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1109,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1112,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1114,
+   "name": "result_29",
+   "func": "divide<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "bounding box",
+      "diagonal",
+      "length"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": 1122,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "span",
+      "length"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1115,
+   "name": "Any_6",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1128,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1114,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1117,
+   "name": "Any_7",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1115,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2120,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1118,
+   "name": "Vector_anon_52",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1118",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1120,
+   "name": "Any_8",
+   "func": "rotate<spatial3d,point,vector,real>[1.1.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1135,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    },
+    {
+     "slot": 2,
+     "instanceId": 1118,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 2175,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1121,
+   "name": "Foot matched",
+   "func": "core.var<implicit>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1120,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1122,
+   "name": "Implicit Body_5",
+   "func": "implicit_from_mesh<mesh>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1105,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1124,
+   "name": "Vector_anon_97",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1124",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1125,
+   "name": "Point_anon_0",
+   "func": null,
+   "type": "point",
+   "inputs": [],
+   "leaf": {
+    "id": "1125",
+    "type": "point",
+    "value": [
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 1127,
+   "name": "Plane_2",
+   "func": "plane_from_normal<point,vector>[1.1.0]",
+   "type": "plane",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1125,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 1,
+     "instanceId": 1129,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1128,
+   "name": "Implicit Body_6",
+   "func": "mirror_body<implicit,plane>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1113,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1127,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1129,
+   "name": "Vector_anon_98",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1129",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1135,
+   "name": "Any_9",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1117,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1139,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1139,
+   "name": "Vector_0",
+   "func": "vector<real,real,real>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2172,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2173,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2177,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1168,
+   "name": "Any_11",
+   "func": "translate<spatial3d,vector>",
+   "type": "box",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1063,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1175,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1173,
+   "name": "Scalar_anon_136",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1173",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.02
+    }
+   }
+  },
+  {
+   "id": 1175,
+   "name": "Vector_anon_138",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1175",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": -0.03
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1176,
+   "name": "result_30",
+   "func": "multiply<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "length"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": 1177,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1177,
+   "name": "Scalar_anon_139",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1177",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.5
+    }
+   }
+  },
+  {
+   "id": 1178,
+   "name": "ground plane",
+   "func": "core.var<box>",
+   "type": "box",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1168,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1179,
+   "name": "Floating Comment_5",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "1179",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 1180,
+   "name": "Lattice sole mesh",
+   "func": "core.var<mesh>",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1079,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1181,
+   "name": "FE Mesh_8",
+   "func": "ntoptoolkits.design_analysis.fe_volume_mesh_from_implicit<implicit,real,real,geometric_order_enum>",
+   "type": "fe_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1183,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1184,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1185,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1183,
+   "name": "Scalar_anon_141",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1183",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0003
+    }
+   }
+  },
+  {
+   "id": 1184,
+   "name": "Scalar_anon_148",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1184",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0003
+    }
+   }
+  },
+  {
+   "id": 1185,
+   "name": "Geometric Order Enum_anon_149",
+   "func": null,
+   "type": "geometric_order_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1185",
+    "type": "geometric_order_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1186,
+   "name": "Sole fe volume mesh 2",
+   "func": "core.var<fe_mesh>",
+   "type": "fe_mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1181,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1354,
+   "name": "Interpolation Enum_anon_156",
+   "func": null,
+   "type": "interpolation_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1354",
+    "type": "interpolation_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1356,
+   "name": "Scalar Field_17",
+   "func": "smoothen_field<real_field,real,integer,interpolation_enum,bounding_box,blending_side_enum>[1.3.0]",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 145,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2180,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2183,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1354,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box"
+     ]
+    },
+    {
+     "slot": 5,
+     "instanceId": 2137,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1357,
+   "name": "Plantar Scalar Field",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1356,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1358,
+   "name": "Scalar Field_18",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1357,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2140,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2145,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1590,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1480,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1364,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1364,
+   "name": "Continuity Enum_anon_251",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1364",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1365,
+   "name": "Plantar ramped field",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1754,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1369,
+   "name": "_ulcer softness to be subtract",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1566,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1945,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1929,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1915,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1924,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1379,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1379,
+   "name": "Continuity Enum_anon_261",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1379",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1470,
+   "name": "result_37",
+   "func": "subtract<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1365,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2007,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1480,
+   "name": "Scalar_anon_335",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1480",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1501,
+   "name": "result_39",
+   "func": "multiply<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1511,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1567,
+     "kind": "node",
+     "expression": "1mm"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1509,
+   "name": "Continuity Enum_anon_223",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1509",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1510,
+   "name": "Scalar Field_22",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 475,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1869,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1900,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1901,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1903,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1509,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1511,
+   "name": "vertical Field_3_Ulcer",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1882,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1523,
+   "name": "Cylinder_0",
+   "func": "cylinder<point,point,real>",
+   "type": "cylinder",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1982,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1978,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 9
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1566,
+   "name": "result_41",
+   "func": "add<real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1690,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1501,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1567,
+   "name": "Scalar_anon_417",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1567",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.001
+    }
+   }
+  },
+  {
+   "id": 1590,
+   "name": "Scalar_anon_440",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1590",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1690,
+   "name": "ulcer cylinder",
+   "func": "core.var<cylinder>",
+   "type": "cylinder",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1523,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1708,
+   "name": "field with ulcer",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1952,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1754,
+   "name": "Scalar Field_25",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1358,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1762,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1763,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1757,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1758,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1759,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1757,
+   "name": "Scalar_anon_589",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1757",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1758,
+   "name": "Scalar_anon_590",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1758",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1759,
+   "name": "Continuity Enum_anon_591",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1759",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1762,
+   "name": "Scalar_anon_594",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1762",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 3.0
+    }
+   }
+  },
+  {
+   "id": 1763,
+   "name": "Scalar_anon_595",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1763",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1767,
+   "name": "Scalar_anon_599",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1767",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1773,
+   "name": "Scalar_anon_605",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1773",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1774,
+   "name": "Integer_anon_606",
+   "func": null,
+   "type": "integer",
+   "inputs": [],
+   "leaf": {
+    "id": "1774",
+    "type": "integer",
+    "value": {
+     "val": 1
+    }
+   }
+  },
+  {
+   "id": 1780,
+   "name": "Scalar_anon_612",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1780",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1787,
+   "name": "Scalar Field_26",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1800,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1793,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1842,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1795,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1796,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1797,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1793,
+   "name": "real",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1793",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1795,
+   "name": "Scalar_anon_623",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1795",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1796,
+   "name": "Scalar_anon_624",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1796",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 10.0
+    }
+   }
+  },
+  {
+   "id": 1797,
+   "name": "Continuity Enum_anon_625",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1797",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1800,
+   "name": "Axis_1",
+   "func": "axis<point,vector>",
+   "type": "axis",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 239,
+     "kind": "node",
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": 1803,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1803,
+   "name": "Vector_anon_630",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1803",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1816,
+   "name": "Scalar Field_28",
+   "func": "remap<real_field,real_field,real_field,real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1827,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1830,
+     "kind": "node",
+     "expression": "x/100"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1831,
+     "kind": "node",
+     "expression": "y/100"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1821,
+     "kind": "node",
+     "expression": "z"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1821,
+   "name": "Scalar Field_anon_647",
+   "func": null,
+   "type": "real_field",
+   "inputs": [],
+   "leaf": {
+    "id": "1821",
+    "type": "real_field",
+    "value": {
+     "expression": "z",
+     "units": {
+      "length": 1
+     }
+    }
+   }
+  },
+  {
+   "id": 1827,
+   "name": "Any_12",
+   "func": "translate<spatial3d,vector>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1787,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1841,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1830,
+   "name": "Scalar Field_anon_654",
+   "func": null,
+   "type": "real_field",
+   "inputs": [],
+   "leaf": {
+    "id": "1830",
+    "type": "real_field",
+    "value": {
+     "expression": "x/100",
+     "units": {
+      "length": 1
+     }
+    }
+   }
+  },
+  {
+   "id": 1831,
+   "name": "Scalar Field_anon_655",
+   "func": null,
+   "type": "real_field",
+   "inputs": [],
+   "leaf": {
+    "id": "1831",
+    "type": "real_field",
+    "value": {
+     "expression": "y/100",
+     "units": {
+      "length": 1
+     }
+    }
+   }
+  },
+  {
+   "id": 1841,
+   "name": "Vector_anon_665",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1841",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.03
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1842,
+   "name": "Scalar_anon_666",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1842",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.07
+    }
+   }
+  },
+  {
+   "id": 1847,
+   "name": "Scalar_anon_392",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1847",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1848,
+   "name": "Continuity Enum_anon_223",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1848",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1849,
+   "name": "Scalar Field_29",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 475,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1851,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1855,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1847,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 6
+    },
+    {
+     "slot": 5,
+     "instanceId": 1848,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1851,
+   "name": "Scalar_anon_667",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1851",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1855,
+   "name": "Scalar_anon_671",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1855",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 70.0
+    }
+   }
+  },
+  {
+   "id": 1856,
+   "name": "Scalar_anon_667",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1856",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1857,
+   "name": "Scalar_anon_671",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1857",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 70.0
+    }
+   }
+  },
+  {
+   "id": 1858,
+   "name": "Scalar_anon_392",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1858",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1859,
+   "name": "Continuity Enum_anon_223",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1859",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1860,
+   "name": "Scalar Field_30",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 475,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1856,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1857,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1858,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 3
+    },
+    {
+     "slot": 5,
+     "instanceId": 1859,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1869,
+   "name": "Scalar_anon_672",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1869",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1882,
+   "name": "Scalar Field_32",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1510,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1898,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1899,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1959,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 11
+    },
+    {
+     "slot": 5,
+     "instanceId": 1887,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1887,
+   "name": "Continuity Enum_anon_688",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1887",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1898,
+   "name": "Scalar_anon_698",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1898",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -30.0
+    }
+   }
+  },
+  {
+   "id": 1899,
+   "name": "Scalar_anon_699",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1899",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1900,
+   "name": "Scalar_anon_700",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1900",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1901,
+   "name": "Scalar_anon_701",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1901",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -30.0
+    }
+   }
+  },
+  {
+   "id": 1903,
+   "name": "Scalar_anon_703",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1903",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.0
+    }
+   }
+  },
+  {
+   "id": 1915,
+   "name": "Scalar_anon_713",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1915",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1924,
+   "name": "Scalar_anon_722",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1924",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1929,
+   "name": "result_48",
+   "func": "add<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1950,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 10
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1945,
+   "name": "Scalar_anon_737",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1945",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": -0.02
+    }
+   }
+  },
+  {
+   "id": 1950,
+   "name": "result_49",
+   "func": "multiply<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 9
+    },
+    {
+     "slot": 1,
+     "instanceId": 1951,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1951,
+   "name": "Scalar_anon_741",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1951",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -1.0
+    }
+   }
+  },
+  {
+   "id": 1952,
+   "name": "Scalar Field_33",
+   "func": "ramp<real_field,real_field,real_field,real_field,real_field,continuity_enum>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1470,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 1953,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 1954,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 1955,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 1956,
+     "kind": "node"
+    },
+    {
+     "slot": 5,
+     "instanceId": 1957,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1953,
+   "name": "Scalar_anon_742",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1953",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1954,
+   "name": "Scalar_anon_743",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1954",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1955,
+   "name": "Scalar_anon_744",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1955",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 1956,
+   "name": "Scalar_anon_745",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1956",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 100.0
+    }
+   }
+  },
+  {
+   "id": 1957,
+   "name": "Continuity Enum_anon_746",
+   "func": null,
+   "type": "continuity_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "1957",
+    "type": "continuity_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 1959,
+   "name": "Scalar_anon_748",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "1959",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -25.0
+    }
+   }
+  },
+  {
+   "id": 1978,
+   "name": "Any_13",
+   "func": "translate<spatial3d,vector>",
+   "type": "point",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 8
+    },
+    {
+     "slot": 1,
+     "instanceId": 1983,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1982,
+   "name": "Any_14",
+   "func": "translate<spatial3d,vector>",
+   "type": "point",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 8
+    },
+    {
+     "slot": 1,
+     "instanceId": 1984,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 1983,
+   "name": "Vector_anon_765",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1983",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": -0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1984,
+   "name": "Vector_anon_766",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "1984",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 1987,
+   "name": "Floating Comment_7",
+   "func": null,
+   "type": "text",
+   "inputs": [],
+   "leaf": {
+    "id": "1987",
+    "isFloatingComment": true,
+    "type": "text",
+    "value": {
+     "string": ""
+    }
+   }
+  },
+  {
+   "id": 2003,
+   "name": "Scalar_anon_783",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2003",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": -0.001
+    }
+   }
+  },
+  {
+   "id": 2004,
+   "name": "Scalar_anon_784",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2004",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": -0.001
+    }
+   }
+  },
+  {
+   "id": 2005,
+   "name": "Scalar_anon_785",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2005",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.0
+    }
+   }
+  },
+  {
+   "id": 2006,
+   "name": "Scalar_anon_786",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2006",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.0
+    }
+   }
+  },
+  {
+   "id": 2007,
+   "name": "ulcer 1",
+   "func": "core.var<real_field>",
+   "type": "real_field",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 1369,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2046,
+   "name": "Scalar_anon_47",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2046",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": -1.0
+    }
+   }
+  },
+  {
+   "id": 2047,
+   "name": "result_50",
+   "func": "multiply<real,vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2046,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 15,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2048,
+   "name": "Any_15",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 15
+    },
+    {
+     "slot": 1,
+     "instanceId": 2047,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2049,
+   "name": "Point_anon_0",
+   "func": null,
+   "type": "point",
+   "inputs": [],
+   "leaf": {
+    "id": "2049",
+    "type": "point",
+    "value": [
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     },
+     {
+      "isFinite": true,
+      "val": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": 2050,
+   "name": "Vector_anon_49",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "2050",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 1.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 2051,
+   "name": "Plane_4",
+   "func": "plane_from_normal<point,vector>[1.1.0]",
+   "type": "plane",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2049,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2050,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2052,
+   "name": "Implicit Body_13",
+   "func": "mirror_body<implicit,plane>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2048,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2051,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2053,
+   "name": "result_51",
+   "func": "divide<real,real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "bounding box",
+      "diagonal",
+      "length"
+     ]
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 15,
+     "propchain": [
+      "bounding box",
+      "diagonal",
+      "bounding box",
+      "span",
+      "length"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2054,
+   "name": "Any_16",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2052,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2053,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2056,
+   "name": "Any_17",
+   "func": "scale_object<spatial3d,real,point>[1.2.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2054,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2122,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2057,
+   "name": "Vector_anon_52",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "2057",
+    "type": "vector",
+    "value": {
+     "units": {},
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      },
+      {
+       "isFinite": true,
+       "val": 1.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 2059,
+   "name": "Any_18",
+   "func": "rotate<spatial3d,point,vector,real>[1.1.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2127,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": -1,
+     "kind": "notebook_input",
+     "modelInputIdx": 7,
+     "propchain": [
+      "bounding box",
+      "centroid"
+     ]
+    },
+    {
+     "slot": 2,
+     "instanceId": 2057,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 2113,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2060,
+   "name": "Sole_edge_matched",
+   "func": "core.var<implicit>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2059,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2061,
+   "name": "Blend Enum_anon_199",
+   "func": null,
+   "type": "blend_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "2061",
+    "type": "blend_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 2062,
+   "name": "Scalar_anon_200",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2062",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 2063,
+   "name": "Implicit Body List_1",
+   "func": "core.list<implicit>",
+   "type": "list<implicit>",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2060,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 877,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2064,
+   "name": "Implicit Body_14",
+   "func": "boolean_union<blend_enum,real_field,list<implicit>>[5.44.0]",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2061,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 1,
+     "instanceId": 2062,
+     "kind": "node",
+     "is_default_flag": true
+    },
+    {
+     "slot": 2,
+     "instanceId": 2063,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2065,
+   "name": "final Sole",
+   "func": "core.var<implicit>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2064,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2074,
+   "name": "Bool_anon_400",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "2074",
+    "type": "bool",
+    "value": {
+     "val": false
+    }
+   }
+  },
+  {
+   "id": 2075,
+   "name": "Bool_anon_405",
+   "func": null,
+   "type": "bool",
+   "inputs": [],
+   "leaf": {
+    "id": "2075",
+    "type": "bool",
+    "value": {
+     "val": true
+    }
+   }
+  },
+  {
+   "id": 2076,
+   "name": "Mesh_8",
+   "func": "implicit_to_mesh<implicit,real,real,bool,bool>[2.5.0]",
+   "type": "mesh",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2085,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2086,
+     "kind": "node"
+    },
+    {
+     "slot": 3,
+     "instanceId": 2074,
+     "kind": "node"
+    },
+    {
+     "slot": 4,
+     "instanceId": 2075,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2077,
+   "name": "Length Unit Enum_anon_406",
+   "func": null,
+   "type": "unit_length_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "2077",
+    "type": "unit_length_enum",
+    "value": {
+     "id": "mm"
+    }
+   }
+  },
+  {
+   "id": 2078,
+   "name": "Mesh File Data_1",
+   "func": "export_mesh<file_path,mesh,unit_length_enum>",
+   "type": "mesh_file_data",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": -1,
+     "kind": "UNCONNECTED(-1)"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2076,
+     "kind": "node"
+    },
+    {
+     "slot": 2,
+     "instanceId": 2077,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2082,
+   "name": "Scalar_anon_192",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2082",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0001
+    }
+   }
+  },
+  {
+   "id": 2083,
+   "name": "Scalar_anon_193",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2083",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0001
+    }
+   }
+  },
+  {
+   "id": 2085,
+   "name": "Scalar_anon_195",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2085",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0008
+    }
+   }
+  },
+  {
+   "id": 2086,
+   "name": "Scalar_anon_196",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2086",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.0008
+    }
+   }
+  },
+  {
+   "id": 2113,
+   "name": "Match Rotate Angle",
+   "func": "core.var<real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2143,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2120,
+   "name": "Scalar_anon_208",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2120",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.3
+    }
+   }
+  },
+  {
+   "id": 2121,
+   "name": "Scalar_anon_209",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2121",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 1.2
+    }
+   }
+  },
+  {
+   "id": 2122,
+   "name": "Match scale factor",
+   "func": "core.var<real>",
+   "type": "real",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2121,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2124,
+   "name": "Any_19",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 232,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2126,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2126,
+   "name": "Match Move",
+   "func": "core.var<vector>",
+   "type": "vector",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2155,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2127,
+   "name": "Any_20",
+   "func": "translate<spatial3d,vector>",
+   "type": "implicit",
+   "inputs": [
+    {
+     "slot": 0,
+     "instanceId": 2056,
+     "kind": "node"
+    },
+    {
+     "slot": 1,
+     "instanceId": 2126,
+     "kind": "node"
+    }
+   ],
+   "leaf": null
+  },
+  {
+   "id": 2137,
+   "name": "Blending Side Enum_anon_221",
+   "func": null,
+   "type": "blending_side_enum",
+   "inputs": [],
+   "leaf": {
+    "id": "2137",
+    "type": "blending_side_enum",
+    "value": {
+     "enum": 0
+    }
+   }
+  },
+  {
+   "id": 2140,
+   "name": "Scalar_anon_224",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2140",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 0.0
+    }
+   }
+  },
+  {
+   "id": 2143,
+   "name": "Scalar_anon_227",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2143",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.08726646259971647
+    }
+   }
+  },
+  {
+   "id": 2145,
+   "name": "Scalar_anon_180",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2145",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {},
+     "val": 264.64
+    }
+   }
+  },
+  {
+   "id": 2155,
+   "name": "Vector_anon_190",
+   "func": null,
+   "type": "vector",
+   "inputs": [],
+   "leaf": {
+    "id": "2155",
+    "type": "vector",
+    "value": {
+     "units": {
+      "length": 1
+     },
+     "value": [
+      {
+       "isFinite": true,
+       "val": 0.04
+      },
+      {
+       "isFinite": true,
+       "val": 0.1
+      },
+      {
+       "isFinite": true,
+       "val": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 2172,
+   "name": "Scalar_anon_220",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2172",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.332
+    }
+   }
+  },
+  {
+   "id": 2173,
+   "name": "Scalar_anon_221",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2173",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.975
+    }
+   }
+  },
+  {
+   "id": 2175,
+   "name": "Scalar_anon_223",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2175",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "angle": 1
+     },
+     "val": 0.2617993877991494
+    }
+   }
+  },
+  {
+   "id": 2177,
+   "name": "Scalar_anon_226",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2177",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.08
+    }
+   }
+  },
+  {
+   "id": 2180,
+   "name": "Scalar_anon_229",
+   "func": null,
+   "type": "real",
+   "inputs": [],
+   "leaf": {
+    "id": "2180",
+    "type": "real",
+    "value": {
+     "isFinite": true,
+     "units": {
+      "length": 1
+     },
+     "val": 0.005
+    }
+   }
+  },
+  {
+   "id": 2183,
+   "name": "Integer_anon_232",
+   "func": null,
+   "type": "integer",
+   "inputs": [],
+   "leaf": {
+    "id": "2183",
+    "type": "integer",
+    "value": {
+     "val": 2
+    }
+   }
+  }
+ ]
+}

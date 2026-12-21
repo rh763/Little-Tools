@@ -1,0 +1,610 @@
+{
+ "note": "status: file-direct = stored in .ntop; derived = from graph/mesh; unconfirmed = needs nTop. No nTop run performed.",
+ "parameters": [
+  {
+   "name": "Cell Size (base cell map)",
+   "value": [
+    15,
+    15,
+    15
+   ],
+   "original_unit": "mm",
+   "si_stored": "[0.015,0.015,0.015] m",
+   "source_node": "MI0 / inp0 node 142",
+   "status": "file-direct",
+   "note": "stored notebook default"
+  },
+  {
+   "name": "thickness_min",
+   "value": 0.75,
+   "original_unit": "mm",
+   "si_stored": "0.00075 m",
+   "source_node": "MI1 / inp1",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "thickness_max",
+   "value": 2.5,
+   "original_unit": "mm",
+   "si_stored": "0.0025 m",
+   "source_node": "MI2 / inp2",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Vertical thick gradient",
+   "value": 1.0,
+   "original_unit": "mm",
+   "si_stored": "0.001 m",
+   "source_node": "MI3 / inp3",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Cell Size factor_min",
+   "value": 1.0,
+   "original_unit": "-",
+   "si_stored": "1.0",
+   "source_node": "MI4 / inp4",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Cell Size factor_max",
+   "value": 2.0,
+   "original_unit": "-",
+   "si_stored": "2.0",
+   "source_node": "MI5 / inp5",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "vertical size gradient",
+   "value": 1.25,
+   "original_unit": "mm",
+   "si_stored": "0.00125 m",
+   "source_node": "MI6 / inp6",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "pressure map (embedded)",
+   "value": "embedded real_point_map, 338 points, value 0..264.64, see reference_geometry/embedded_pressure_map_x_y_z_kPa_mm.csv",
+   "original_unit": "point map; coords mm; value unit not stored (kPa assumed)",
+   "si_stored": "coords stored in m",
+   "source_node": "MI7 / inp7 node 104",
+   "status": "file-direct",
+   "note": "original path 260810_B2_2_AVG30-60.csv; NOT either CSV in resources/"
+  },
+  {
+   "name": "Ulcer 1 position",
+   "value": [
+    42.754948,
+    165.263742,
+    0.0
+   ],
+   "original_unit": "mm",
+   "si_stored": "[0.042754948,0.165263742,0] m",
+   "source_node": "MI8 / inp8",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Ulcer hole Radius R",
+   "value": 15,
+   "original_unit": "mm",
+   "si_stored": "0.015 m",
+   "source_node": "MI9 / inp9",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer support radius + S",
+   "value": 15,
+   "original_unit": "mm",
+   "si_stored": "0.015 m",
+   "source_node": "MI10 / inp10",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer softness depth D",
+   "value": 0.0,
+   "original_unit": "dimensionless (multiplied by 1 mm downstream)",
+   "si_stored": "0.0",
+   "source_node": "MI11 / inp11",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "unit cell_TPMS",
+   "value": "tpms_unit_cell_1(tpms_enum=0, permutation_enum=0, bool=false)",
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "MI13 / inp13",
+   "status": "file-direct",
+   "note": "enum 0 name and bool meaning not stored as text -> UNCONFIRMED (likely Gyroid / sheet?)"
+  },
+  {
+   "name": "unit cell_strut (not used by final path)",
+   "value": "graph_unit_cell(volumetric_rule id bb58ebd5-..., permutation 0)",
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "MI12 / inp12",
+   "status": "file-direct",
+   "note": "only used by Lattice_1 (282, not in final)"
+  },
+  {
+   "name": "Sole_solid source",
+   "value": "C:/Users/labadmin/Box/RA WORK/Thesis/Process Files/Sole Model/260805_Sole.implicit (embedded as implicit blob in file; matched mesh cached)",
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "MI14 / inp14",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Sole_edge source",
+   "value": ".../Sole Model/260805_Sole shell.implicit (embedded as implicit blob)",
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "MI15 / inp15",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Match scale factor",
+   "value": 1.2,
+   "original_unit": "-",
+   "si_stored": "1.2",
+   "source_node": "2121->2122",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Match Rotate Angle",
+   "value": 5,
+   "original_unit": "deg",
+   "si_stored": "0.0872664626 rad",
+   "source_node": "2143->2113",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Match Move",
+   "value": [
+    40,
+    100,
+    0
+   ],
+   "original_unit": "mm",
+   "si_stored": "[0.04,0.1,0] m",
+   "source_node": "2155->2126",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Auto scale ratio r (solid)",
+   "value": "|bbox diag of pressure map| / |bbox diag of Sole_solid|",
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "223",
+   "status": "derived",
+   "note": "numerically r*1.2 ~0.912 deduced from cached matched mesh (consistent)"
+  },
+  {
+   "name": "Plantar smoothing",
+   "value": {
+    "radius_mm": 5,
+    "iterations": 2,
+    "interp_enum": 0,
+    "blend_side_enum": 0
+   },
+   "original_unit": "mm",
+   "si_stored": "0.005 m",
+   "source_node": "1356 (2180,2183,1354,2137)",
+   "status": "file-direct",
+   "note": "kernel/semantics of smoothen_field unconfirmed"
+  },
+  {
+   "name": "Point-map interpolation enum",
+   "value": 2,
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "368 -> 145",
+   "status": "file-direct",
+   "note": "enum name unconfirmed"
+  },
+  {
+   "name": "Pressure normalisation ramp",
+   "value": {
+    "in": [
+     0,
+     264.64
+    ],
+    "out": [
+     0,
+     100
+    ]
+   },
+   "original_unit": "kPa(assumed)->0..100",
+   "si_stored": "-",
+   "source_node": "1358 (2140,2145,1590,1480)",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "Pressure cutoff ramp",
+   "value": {
+    "in": [
+     3,
+     100
+    ],
+    "out": [
+     0,
+     100
+    ]
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1754 (1762,1763,1757,1758)",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "field with ulcer ramp",
+   "value": {
+    "in": [
+     0,
+     100
+    ],
+    "out": [
+     0,
+     100
+    ]
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1952",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "thickness ramp",
+   "value": {
+    "in": [
+     0,
+     100
+    ],
+    "out_mm": [
+     0.75,
+     2.5
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "286",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "thickness smoothing",
+   "value": {
+    "radius_mm": 5,
+    "iterations": 1
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "312 (431,1774)",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "size factor ramp",
+   "value": {
+    "in": [
+     0,
+     100
+    ],
+    "out": [
+     1,
+     2
+    ],
+    "times": "1 mm"
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "575+909",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ver_base axis ramp",
+   "value": {
+    "in_mm": [
+     0,
+     70
+    ],
+    "out": [
+     0,
+     10
+    ],
+    "then": "square"
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1787/452",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ver_base translate z",
+   "value": 30,
+   "original_unit": "mm",
+   "si_stored": "0.03 m",
+   "source_node": "1841",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ver_base remap exprs",
+   "value": {
+    "x": "x/100",
+    "y": "y/100",
+    "z": "z"
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1830,1831,1821",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "vertical thickness ramp",
+   "value": {
+    "in": [
+     0,
+     70
+    ],
+    "out_mm": [
+     0,
+     1.0
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "1860",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "vertical size ramp",
+   "value": {
+    "in": [
+     0,
+     70
+    ],
+    "out_mm": [
+     0,
+     1.25
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "1849",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer vertical ramp 1",
+   "value": {
+    "in": [
+     0,
+     100
+    ],
+    "out": [
+     -30,
+     1
+    ]
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1510",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer vertical ramp 2",
+   "value": {
+    "in": [
+     -30,
+     0
+    ],
+    "out": [
+     -25,
+     "D"
+    ]
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "1882",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer vertical term",
+   "value": "ramp2 * 1 mm",
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "1501",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer distance ramp",
+   "value": {
+    "in_mm": [
+     -20,
+     "S-R"
+    ],
+    "out": [
+     100,
+     0
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "1369",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "ulcer cylinder",
+   "value": {
+    "end_points_mm": [
+     "ulcer+(0,0,+100)",
+     "ulcer+(0,0,-100)"
+    ],
+    "radius_mm": "R=15"
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "1523 (1982,1978,MI9)",
+   "status": "file-direct",
+   "note": "vertical axis, 200 mm long"
+  },
+  {
+   "name": "warp cell map fields",
+   "value": {
+    "U": "-(final_field_size)/1mm",
+    "V": "-(final_field_size)/1mm",
+    "W": "-(vertical_field_1_thickness)/1mm",
+    "bools": [
+     false,
+     false,
+     false
+    ]
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "538 (901,902,767)",
+   "status": "file-direct",
+   "note": "warp semantic from nTop docs (negative=shrink); exact mapping unconfirmed"
+  },
+  {
+   "name": "cell map region",
+   "value": {
+    "body": "Sole_solid_matched scaled 1.2 about its bbox centroid",
+    "frame": "default (instanceId 0)"
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "539/887/912",
+   "status": "file-direct",
+   "note": "default frame origin unresolved"
+  },
+  {
+   "name": "final intersect",
+   "value": {
+    "blend_enum": 2,
+    "radius_mm": 0.0
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "777 (874,775)",
+   "status": "file-direct",
+   "note": "enum name unconfirmed"
+  },
+  {
+   "name": "final union",
+   "value": {
+    "blend_enum": 0,
+    "radius_mm": 0.0
+   },
+   "original_unit": "-",
+   "si_stored": "-",
+   "source_node": "2064 (2061,2062)",
+   "status": "file-direct",
+   "note": ""
+  },
+  {
+   "name": "mesh Mesh_8 (final STL path)",
+   "value": {
+    "resolution_mm": [
+     0.8,
+     0.8
+    ],
+    "bool": [
+     false,
+     true
+    ],
+    "unit": "mm"
+   },
+   "original_unit": "mm",
+   "si_stored": "0.0008 m",
+   "source_node": "2076 (2085,2086,2074,2075), export 2078",
+   "status": "file-direct",
+   "note": "IMPLICIT INPUT OF Mesh_8 IS UNCONNECTED (-1) IN FILE"
+  },
+  {
+   "name": "mesh Mesh_4",
+   "value": {
+    "resolution_mm": [
+     0.1,
+     0.1
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "0.0001 m",
+   "source_node": "981 (2082,2083)",
+   "status": "file-direct",
+   "note": "implicit input unconnected; export 988 filename input open"
+  },
+  {
+   "name": "mesh Mesh_6 = Lattice sole mesh",
+   "value": {
+    "resolution_mm": [
+     0.3,
+     0.3
+    ],
+    "bool": [
+     false,
+     true
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "0.0003 m",
+   "source_node": "1079 (1082,1083,1086,1085)",
+   "status": "file-direct",
+   "note": "implicit input unconnected"
+  },
+  {
+   "name": "Mesh_2 (cached sole solid mesh)",
+   "value": {
+    "resolution_mm": [
+     0.5,
+     0.4
+    ]
+   },
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "399",
+   "status": "file-direct",
+   "note": "cached result extracted"
+  },
+  {
+   "name": "x/y/z of Sole_solid_matched bbox centre",
+   "value": [
+    39.693,
+    109.365,
+    -0.005
+   ],
+   "original_unit": "mm",
+   "si_stored": "-",
+   "source_node": "from cached mesh 399",
+   "status": "derived",
+   "note": "used as axis point for ver_base"
+  }
+ ]
+}
