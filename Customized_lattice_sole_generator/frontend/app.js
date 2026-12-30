@@ -108,4 +108,25 @@ function localMesh(p){
 $('compute').onchange=()=>{ $('consent').checked=false;controls();status(local()?'Local mode. Generate with the reference or your own sole.':'Connect an engine and confirm upload consent.'); };
 $('compute').onchange();
 document.addEventListener('change',redraw);
+
+import {mountCamera} from './foot-camera.js';
+mountCamera($('reference'),(positions,action)=>{
+ if(busy)throw Error('Wait for generation to finish.');
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ geometry.computeBoundingBox();
+ const size=geometry.boundingBox.getSize(new THREE.Vector3()).toArray().map(n=>n.toFixed(1)).join(' × ');
+ const mesh=new THREE.Mesh(geometry);
+ const binary=new STLExporter().parse(mesh,{binary:true});
+ geometry.dispose();mesh.material.dispose();
+ const file=new File([binary],action==='foot'?'estimated-foot.stl':'photo-sole.stl',{type:'model/stl'});
+ if(action==='use'){
+  const transfer=new DataTransfer();transfer.items.add(file);
+  $('sole').files=transfer.files;
+  $('compute').value='local';$('compute').onchange();
+  invalidate();showSole(binary.buffer,'stl');redraw();
+  status('Photo sole loaded locally. Verify scale and pressure registration.');
+ }else download(file,file.name);
+ return size;
+});
 $('fit').addEventListener('click',redraw);$('top').addEventListener('click',redraw);
