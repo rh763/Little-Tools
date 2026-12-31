@@ -114,6 +114,11 @@ async def private_results(request, call_next):
 
 
 @app.get('/')
-def index(): return FileResponse(ROOT / 'index.html')
+@app.get('/scan.html')
+def index(): return FileResponse(ROOT / 'scan.html')
+
+app.mount('/scan', StaticFiles(directory=ROOT / 'scan'), name='scan')
+app.mount('/resources/local_analysis/reference_geometry', StaticFiles(directory=REFERENCE.parent), name='geometry')
+
 
 app.mount('/frontend', StaticFiles(directory=ROOT / 'frontend'), name='frontend')
