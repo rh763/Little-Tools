@@ -86,7 +86,7 @@ function plantar({mesh:p,length,width},sigma,limit){
  };
 }
 
-export function fitBlank(scan,template,{size='auto',left=false,depth=16,sigma=7,limit=16,stock=0}={}){
+export function fitBlank(scan,template,{size='auto',left=false,depth=16,sigma=7,limit=16,stock=0,dx=0,dy=0,dz=0,yaw=0}={}){
  const suggested=recommend(scan.length),selected=size==='auto'?suggested:size;
  if(!bands[selected])throw Error('Outside 225-305 mm. Verify scan scale and select a size manually.');
  if(!(depth>=3&&depth<=60&&sigma>=3&&sigma<=15&&limit>=0&&limit<=30&&(!stock||stock>=100&&stock<=420)))throw Error('Check surface settings.');
@@ -94,6 +94,7 @@ export function fitBlank(scan,template,{size='auto',left=false,depth=16,sigma=7,
  const scale=stock?stock/length:bands[selected][1]/bands.S[1];
  const center=(Math.min(...rows.map(r=>r[0]))+Math.max(...rows.map(r=>r[1])))/2;
  const relief=plantar(scan,sigma,limit),offset=(length*scale-scan.length)/2;
+ const angle=yaw*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
  const out=[],bottom=-depth;
  function quad(a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
  let prev;
@@ -101,7 +102,10 @@ export function fitBlank(scan,template,{size='auto',left=false,depth=16,sigma=7,
   const [a,b]=rows[j],y=length*scale*j/ny,top=[],base=[];
   for(let i=0;i<=nx;i++){
    const x=((left?center-b:a-center)+(b-a)*i/nx)*scale;
-   top.push([center+x,min+y,relief(x,y-offset)]);base.push([center+x,min+y,bottom]);
+   // Transform stock coordinates back into the aligned scan frame.
+   const u=x-dx,v=y-length*scale/2-dy;
+   const height=relief(c*u+s*v,-s*u+c*v+scan.length/2);
+   top.push([center+x,min+y,Math.max(bottom+1,height+dz)]);base.push([center+x,min+y,bottom]);
    if(i){
     if(prev){
      quad(prev.top[i-1],prev.top[i],top[i],top[i-1]);
