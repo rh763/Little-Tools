@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-export const ramp=['#31388d','#62a2cd','#d6f4fb','#fff6ac','#ff9750','#da3324'];
-export function field(rows,p,z){
+export const ramp=['#313695','#4575b4','#74add1','#abd9e9','#e0f3f8','#ffffbf','#fee090','#fdae61','#f46d43','#d73027'];
+// top3d: upward triangles of the sole in world mm.
+export function field(rows,p,top3d){
  const bounds=new THREE.Box2(),v=new THREE.Vector2();
  for(const [x,y] of rows)bounds.expandByPoint(v.set(x,y));
  bounds.expandByScalar(16);
@@ -18,15 +19,26 @@ export function field(rows,p,z){
   }
   data.set(tmp);
  }
- const colors=ramp.map(hex=>new THREE.Color(hex)),pixel=new THREE.Color(),rgba=new Uint8Array(q.length*4);
+ // Smoothing lowers the peak, so red marks the displayed peak (or Maximum, if lower).
+ let peak=0;for(let i=0;i<q.length;i++){q[i]/=Math.max(.8,weights[i]);peak=Math.max(peak,q[i]);}
+ const top=Math.min(peak,p.pressure_max)||1;
+ // Blend in sRGB, like the CSS legend.
+ const colors=ramp.map(hex=>new THREE.Color(hex).convertLinearToSRGB()),pixel=new THREE.Color(),rgba=new Uint8Array(q.length*4);
  for(let i=0;i<q.length;i++){
-  const t=Math.min(1,q[i]/Math.max(.8,weights[i])/p.pressure_max)*(colors.length-1),k=Math.min(colors.length-2,Math.floor(t));
-  pixel.copy(colors[k]).lerp(colors[k+1],t-k).convertLinearToSRGB();
-  rgba.set([255*pixel.r,255*pixel.g,255*pixel.b,220*Math.min(1,weights[i]*2)],4*i);
+  const load=Math.min(1,q[i]/top),t=load*(colors.length-1),k=Math.min(colors.length-2,Math.floor(t));
+  pixel.copy(colors[k]).lerp(colors[k+1],t-k);
+  rgba.set([255*pixel.r,255*pixel.g,255*pixel.b,255*Math.min(1,weights[i]*2,load*12)],4*i);
+  // Clear border, because the texture edge extends over the rest of the sole.
+  if(i%n===0||i%n===n-1||i<n||i>=n*(m-1))rgba[4*i+3]=0;
  }
  const map=new THREE.DataTexture(rgba,n,m);map.colorSpace=THREE.SRGBColorSpace;map.magFilter=map.minFilter=THREE.LinearFilter;map.needsUpdate=true;
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
- const center=bounds.getCenter(v),angle=p.rotation*Math.PI/180;
- mesh.scale.set(p.mirror?-p.scale:p.scale,p.scale,1);mesh.rotation.z=angle;
- mesh.position.set(center.x*mesh.scale.x,center.y*p.scale,0).applyEuler(mesh.rotation).add(new THREE.Vector3(p.offset_x,p.offset_y,z));mesh.renderOrder=10;return mesh;
+ // Project straight down: undo offset, rotation, scale and mirror to find each vertex on the map.
+ const a=p.rotation*Math.PI/180,c=Math.cos(a)/p.scale,s=Math.sin(a)/p.scale,uv=new Float32Array(top3d.length/3*2);
+ for(let i=0,k=0;i<top3d.length;i+=3){
+  const x=top3d[i]-p.offset_x,y=top3d[i+1]-p.offset_y,u=c*x+s*y;
+  uv[k++]=((p.mirror?-u:u)-bounds.min.x)/w;uv[k++]=(c*y-s*x-bounds.min.y)/h;
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(top3d,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8}));
+ mesh.renderOrder=10;mesh.userData.top=top;return mesh;
 }

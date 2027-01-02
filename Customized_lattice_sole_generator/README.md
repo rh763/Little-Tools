@@ -16,6 +16,10 @@ Deploy that same command on a Python service behind HTTPS; use one worker, at le
 
 GitHub Pages can host `Customized_lattice_sole_generator/index.html` as a frontend only. Enter the HTTPS engine URL and connect. `SOLE_ALLOWED_ORIGINS` is a comma-separated allowlist, default `https://rh763.github.io`; configure it for other frontends. **No live engine deployment is included in the repository changes.**
 
+## Scan page (`scan.html`)
+
+Runs in the browser. The foot leans 3 deg forward by default (Pitch -3) in every preview and in the cut. One foot surface trims both 260805 solids: the sole, which is filled with lattice, and the sole shell, which stays solid together with both ears. The sole is opaque, grey before the cut and cyan after it, with the shell in a darker tone. Foot opacity is 0, 50 or 100%. The pressure map is registered to the foot and draped on the sole. The lattice is generated on entering the Lattice step; press Generate lattice after changing settings. The limitations below describe the server engine in `index.html`.
+
 ## Inputs / outputs
 
 Closed STL/OBJ soles in mm, 2-500 mm dimensions, up to 500k input triangles and 25 MB per upload. No sole upload uses the low-resolution matched reference sole (not the high-resolution nTop implicit body). Pressure CSV: optional single header; numeric x,y,z,kPa; planar XY; 3-100k rows. No CSV uses a synthetic pressure map, not participant data. XSensor summary-only files are rejected rather than interpreted as pressure samples.
