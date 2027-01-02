@@ -16,7 +16,7 @@
 <p class="note">Research prototype / independent approximation, not a validated nTop replica or medical device.</p>
 <h2 class="tab">01 / reference & inputs</h2>
 <p id="sources" class="hint">Loading reference geometry...</p>
-<label>Compute<select id="compute"><option value="local">Local (no uploads)</option><option value="server">Server</option></select></label>
+<label>Compute<select id="compute" autocomplete="off"><option value="local">Local (no uploads)</option><option value="server">Server</option></select></label>
 <p class="hint">Local uses one background worker. Default 0.8 mm. Increase mm for lower memory use. Server mode offloads generation.</p>
 <div id="remote" hidden><label>Engine URL<input id="api" type="url" placeholder="Same origin, or https://your-engine.example"></label><button id="connect">Connect engine</button>
 <p class="hint">Connect to a deployed engine before generating.</p></div>

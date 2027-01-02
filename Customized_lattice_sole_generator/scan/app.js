@@ -120,8 +120,8 @@ async function referenceMesh(name){
  }
  return null;
 }
-async function reference(forceLocal=false){
- if(!forceLocal&&!local())return request('/api/reference');
+async function reference(){
+ // Always try the bundled file first: a static host has no /api, even when Compute is Server.
  const r=await referenceMesh('sole_remeshed_main407_5mm.stl');
  if(r)return r;
  const fallback=await fetch('/api/reference');if(!fallback.ok)throw Error('Reference unavailable. Select a sole file.');return fallback;
