@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {registerStock,sizing} from '../scan/registration.js';
+import {registerStock,sizing,blankShift,matchPressure,seat,align} from '../scan/registration.js';
 import {cleanScan,fitBlank,recommend} from '../scan/plantar.js';
-import {loft} from '../scan/foot-profile.js';
+import {loft,outline} from '../scan/foot-profile.js';
 const name='sole_remeshed_main407_5mm.stl';
 const current='resources/sole solid model/'+name;
 const raw=readFileSync(existsSync(current)?current:'resources/local_analysis/reference_geometry/'+name);
@@ -73,4 +73,25 @@ for(const file of ['260805_Sole','270101_Sole']){
  assert(tip(registerStock(blank.slice(),fit,false,16))<-.05,file+' right');
  assert(tip(registerStock(blank.slice(),fit,true,16))>.05,file+' left');
 }
+// Full flow: seat the foot, cut body and shell, match pressure, keep the shell solid in the lattice.
+const S='resources/sole solid model/',sole=load(S+'260805_Sole.stl'),fit=sizing(right,'auto');
+const stock=outline([sole]);let a=Infinity,b=-Infinity;for(let i=0;i<sole.length;i+=3){a=Math.min(a,sole[i]);b=Math.max(b,sole[i]);}stock.center=(a+b)/2;
+const pose=align(right,stock,fit,false),{pitch,meshDepth:depth}=seat(right,sole,fit,false,pose);
+assert(pitch<-2&&pitch>-8,'pitch '+pitch);assert(depth>=8&&depth<=16,'depth '+depth);
+const blank=registerStock(load(S+'270101_Sole.stl'),fit,false,depth,blankShift),body=registerStock(sole.slice(),fit,false,depth),shell=registerStock(load(S+'260805_Sole Shell.stl'),fit,false,depth);
+const cutting={scan:right,settings:{cy:fit.cy,dx:pose.footX,dy:pose.footY,dz:0,yaw:pose.yaw,pitch,sigma:7,limit:16},resolution:.8,mode:'uniform',uniform:0,cell_min:10,cell_max:10};
+const flat=r=>Float32Array.from({length:r.indices.length*3},(_,i)=>r.positions[3*r.indices[Math.floor(i/3)]+i%3]);
+await self.onmessage({data:{triangles:blank,extra:body,rows:[],p:cutting}});
+console.log('seat',pose,pitch,depth,'thinnest',out.thinnest,'pierced',out.pierced);
+assert(out.thinnest>5&&out.pierced<5);const cutBody=flat(out);
+await self.onmessage({data:{triangles:shell,extra:blank,rows:[],p:{...cutting,part:'shell'}}});const cutShell=flat(out);
+const rows=readFileSync('resources/local_analysis/reference_geometry/embedded_pressure_map_x_y_z_kPa_mm.csv','utf8').trim().split(/\r?\n/).map(l=>l.split(',').map(Number)).filter(r=>r.every(Number.isFinite));
+const found=matchPressure(right,rows),flipped=matchPressure(right,rows.map(([x,y,z,k])=>[-x,y,z,k]));
+assert(!found.mirror&&flipped.mirror);assert(Math.abs(found.scale-1)<.15);
+const volume=[];
+for(const solid_ears of [false,true]){
+ await self.onmessage({data:{triangles:cutBody.slice(),shell:cutShell,rows:[],p:{resolution:1,cell_min:7,cell_max:15,mode:'uniform',uniform:.5,thickness_min:1,thickness_max:2.5,vertical:.5,rim:2,family:'gyroid',solid_ears}}});
+ assert(out.metadata.watertight);assert.equal(out.metadata.components,1);volume.push(out.metadata.volume_mm3);
+}
+assert(volume[1]>volume[0]);
 console.log('Fitted solids and local lattice passed');

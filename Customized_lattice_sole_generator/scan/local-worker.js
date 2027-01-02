@@ -27,6 +27,24 @@ function columns(t,n,m,x0,y0,h,axis=2){
  }
  return hits;
 }
+// Union of two sorted interval lists along one column.
+function join(a,b){
+ if(!a||!b?.length)return a||b;
+ const spans=[];
+ for(const q of [a,b])for(let i=0;i<q.length;i+=2)spans.push([q[i],q[i+1]]);
+ spans.sort((u,v)=>u[0]-v[0]);
+ const out=[...spans[0]];
+ for(const [lo,hi] of spans)if(lo<=out[out.length-1])out[out.length-1]=Math.max(out[out.length-1],hi);else out.push(lo,hi);
+ return out;
+}
+// The 260805 shell was already trimmed by an earlier foot. Continue its wall up
+// inside the uncut blank so the new foot surface trims sole and shell alike.
+function raise(a,blank){
+ if(!a?.length||!blank)return a;
+ const top=a[a.length-1],above=[];
+ for(let i=0;i<blank.length;i+=2)if(blank[i+1]>top)above.push(Math.max(top,blank[i]),blank[i+1]);
+ return join(a,above);
+}
 function nearest(list,v,best){
  if(list)for(let i=0;i<list.length;i++){const d=Math.abs(list[i]-v);if(d<best)best=d;}
  return best;
@@ -143,9 +161,12 @@ const sheets=Array.from({length:256},(_,mask)=>{
  cubeEdges.forEach(([a,b],i)=>{if(on(a)===on(b))return;const r=root(i);if(!roots.includes(r))roots.push(r);group[i]=roots.indexOf(r);});
  return {group,count:roots.length};
 });
-function generate(t,rows,p,cut){
+// parts: closed meshes forming one body. shell: solid boundary kept inside that body.
+function generate(parts,rows,p,cut,shell){
+ if(parts.some(a=>!a.length||a.length%9||a.length>4500000))throw Error('Expected 1-500000 triangles.');
+ const t=new Float32Array(parts.reduce((s,a)=>s+a.length,0));
+ parts.reduce((s,a)=>(t.set(a,s),s+a.length),0);
  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x),h=p.resolution;
- if(!t.length||t.length%9||t.length>4500000)throw Error('Expected 1-500000 triangles.');
  for(let i=0;i<t.length;i++){const j=i%3;lo[j]=Math.min(lo[j],t[i]);hi[j]=Math.max(hi[j],t[i]);}
  const size=hi.map((x,i)=>x-lo[i]);
  if(!size.every(x=>x>=2&&x<=500))throw Error('Check sole dimensions (2-500 mm).');
@@ -154,14 +175,22 @@ function generate(t,rows,p,cut){
  if(N*l>8000000||N>300000)throw Error('Grid too large. Increase resolution in mm.');
  // Tiny independent offsets avoid rays exactly on triangle edges.
  const [x0,y0,z0]=lo.map((x,i)=>x-(2-[.000137,.000291,.000173][i])*h);
- const hits=columns(t,n,m,x0,y0,h),q=pressure(rows,p,n,m,x0,y0,h);
+ const hits=columns(parts[0],n,m,x0,y0,h),q=pressure(rows,p,n,m,x0,y0,h);
  const alongX=columns(t,m,l,y0,z0,h,0),alongY=columns(t,l,n,z0,x0,h,1);
+ if(parts[1]){
+  const other=columns(parts[1],n,m,x0,y0,h);
+  for(let i=0;i<N;i++)hits[i]=p.part==='shell'?raise(hits[i],other[i]):join(hits[i],other[i]);
+ }
+ const wall=shell&&columns(shell,n,m,x0,y0,h),wallX=shell&&columns(shell,m,l,y0,z0,h,0),wallY=shell&&columns(shell,l,n,z0,x0,h,1);
+ // Ear plates: close the space between them.
+ if(wall&&p.solid_ears)for(let i=0;i<N;i++)if(wall[i]?.length>2)wall[i]=[wall[i][0],wall[i][wall[i].length-1]];
+ const within=(a,z)=>{if(a)for(let j=0;j<a.length;j+=2)if(z>=a[j]&&z<=a[j+1])return true;return false;};
  let thinnest=null,pierced=0;
  if(cut){
   let changed=false;const left=[];
   for(let i=0;i<N;i++)if(hits[i]){
    const cap=cut(x0+i%n*h,y0+Math.floor(i/n)*h),a=hits[i];
-   if(cap<a[a.length-1]){changed=true;if(cap<=a[0])pierced++;else if(a[a.length-1]-a[0]>8)left.push(cap-a[0]);}
+   if(cap<a[a.length-1]){changed=true;if(cap<=a[0])pierced+=h*h;else if(a[a.length-1]-a[0]>8)left.push(cap-a[0]);}
    while(a.length&&a[a.length-2]>=cap)a.length-=2;
    if(a.length)a[a.length-1]=Math.min(cap,a[a.length-1]);
   }
@@ -192,8 +221,7 @@ function generate(t,rows,p,cut){
   const z=z0+k*h;
   cur.fill(-h);d.fill(0);
   for(let i=0;i<N;i++){
-   const a=hits[i],x=i%n,y=(i-x)/n;let inside=false;
-   if(a)for(let j=0;j<a.length;j+=2)if(z>=a[j]&&z<=a[j+1]){inside=true;break;}
+   const a=hits[i],x=i%n,y=(i-x)/n,inside=within(a,z);
    const near=nearest(alongY[k+l*x],y0+y*h,nearest(alongX[y+m*k],x0+x*h,nearest(a,z,inside?1e9:h)));
    if(inside)d[i]=Infinity;
    cur[i]=(inside?near:-near)-1e-5*h;
@@ -207,11 +235,17 @@ function generate(t,rows,p,cut){
    if(p.family==='gyroid'){f=A*D+C*c+s*B;u=B*D-s*A;v=D*c-A*C;w=c*B-C*s;}
    else if(p.family==='primitive'){f=B+D+c;u=-A;v=-C;w=-s;}
    else{f=A*C*s+A*D*c+B*C*c+B*D*s;u=B*C*s+B*D*c-A*C*c-A*D*s;v=A*D*s-A*C*c+B*D*c-B*C*s;w=A*C*c-A*D*s-B*C*s+B*D*c;}
-   const wall=p.thickness_min+(p.thickness_max-p.thickness_min)*q[i]+p.vertical*clamp((hi[2]-z)/size[2]);
+   const thick=p.thickness_min+(p.thickness_max-p.thickness_min)*q[i]+p.vertical*clamp((hi[2]-z)/size[2]);
    // |f| / |grad f| in mm, so wall values are millimetres rather than a level-set offset.
    const slope=Math.hypot(u*Xx[i]+v*Yx[i]+w*t*Rx[i],u*Xy[i]+v*Yy[i]+w*t*Ry[i],w*rate[i]);
-   const sheet=wall/2-Math.abs(f)/Math.max(slope,.3*rate[i]);
-   cur[i]=Math.min(cur[i],Math.max(sheet,p.rim-(d[i]-.5)*h)-1e-5*h);
+   const sheet=thick/2-Math.abs(f)/Math.max(slope,.3*rate[i]);
+   let solid=p.rim-(d[i]-.5)*h;
+   if(wall){
+    const x=i%n,y=(i-x)/n,inside=within(wall[i],z);
+    const near=nearest(wallY[k+l*x],y0+y*h,nearest(wallX[y+m*k],x0+x*h,nearest(wall[i],z,inside?1e9:h)));
+    solid=inside?near:-near;
+   }
+   cur[i]=Math.min(cur[i],Math.max(sheet,solid)-1e-5*h);
   }
   for(let y=0;y<m-1;y++)for(let x=0;x<n-1;x++){
    const i=x+n*y;
@@ -242,10 +276,10 @@ function generate(t,rows,p,cut){
  if(!ni)throw Error('Empty surface. Check grid spacing and sole.');
  return {positions:positions.subarray(0,nv*3),indices:indices.subarray(0,ni),solid,thinnest,pierced};
 }
-self.onmessage=async({data:{triangles,rows,p}})=>{
+self.onmessage=async({data:{triangles,extra,shell,rows,p}})=>{
  try{
   const cut=p.scan?(await import('./registration.js')).cutter(p.scan,p.settings):null;
-  let {positions,indices,solid,thinnest,pierced}=generate(triangles,rows,p,cut);
+  let {positions,indices,solid,thinnest,pierced}=generate(extra?[triangles,extra]:[triangles],rows,p,cut,shell);
   if(cut)return self.postMessage({positions,indices,thinnest,pierced},[positions.buffer,indices.buffer]);
   const before=indices.length/3;
   if(p.reduction){
@@ -261,7 +295,7 @@ self.onmessage=async({data:{triangles,rows,p}})=>{
   if(p.resolution>1.2*p.thickness_min)warnings.push(`Grid ${p.resolution} mm is too coarse for the ${p.thickness_min} mm minimum wall. Walls will break up. Use a finer resolution.`);
   if(check.open)warnings.push(`${check.open} open edges. Repair before printing.`);
   if(check.shared)warnings.push(`${check.shared} edges shared by more than two faces. Slicers usually accept these; CAD tools may not.`);
-  if(check.pieces>1)warnings.push(`${check.pieces} separate pieces. Increase rim or wall thickness.`);
+  if(check.pieces>1)warnings.push(`${check.pieces} separate pieces. Increase wall thickness.`);
   if(check.voids)warnings.push(`${check.voids} enclosed voids can trap powder or resin.`);
   if(p.reduction&&indices.length/3>before*(1-p.reduction)*1.05)warnings.push('Face reduction stopped early to stay within 0.1 mm.');
   const metadata={engine:'local-surface-nets-2',parameters:p,units:'mm',pressure_source:p.mode==='uniform'?'uniform':rows.length?'uploaded':'synthetic demo',triangles:indices.length/3,triangles_before_simplification:before,watertight:!check.open,components:check.pieces,enclosed_voids:check.voids,fragments_removed:check.fragments,volume_mm3:check.volume,relative_density:check.volume/solid,warnings};

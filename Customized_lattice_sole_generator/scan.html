@@ -27,7 +27,7 @@
 <label>Pressure CSV / x,y,z,kPa<input id="pressure" type="file" accept=".csv"></label><p class="hint"></p>
 </section>
 <section id="alignment" hidden><h2 class="tab">02 / foot relative to sole</h2>
-<p class="hint">260805 sole + shell / uniform scale. Pick a size on the right. Auto-align estimates heel, forefoot and tilt; refine from Top and Side.</p><button id="autoAlign" class="signal">Auto-align</button><p id="fitReadout" class="hint"></p>
+<p class="hint">260805 sole + shell / uniform scale. Pick a size on the right. Auto-align centres the foot and matches its tilt and base height to the sole's top surface; refine from Top and Side.</p><button id="autoAlign" class="signal">Auto-align</button><p id="fitReadout" class="hint"></p>
 <div id="pose" class="pairs">
 <label>X / mm<input type="number" id="footX" step="0.5" min="-200" max="200" value="0" required></label>
 <label>Y / mm<input type="number" id="footY" step="0.5" min="-400" max="400" value="0" required></label>
@@ -44,7 +44,7 @@
 <label>Insert length / mm (optional)<input id="stockLength" type="number" min="100" max="420" step="any" placeholder="Estimate"></label>
 </div></section>
 <section hidden id="plantarPanel"><h2 class="tab">03 / custom plantar surface</h2>
-<p class="hint">Cut a closed 270101_Sole.stl (mm, Z up, toes +Y) with the aligned scan. Base sets the contact level above the bottom. Verify arch and remaining thickness in Side view. Implicit approximation / 1 mm.</p>
+<p class="hint">The aligned scan cuts the 260805 sole (filled up with the uncut 270101 sole) and the 260805 shell with one surface. Base sets the contact level above the bottom. Verify arch and remaining thickness in Side view. Implicit approximation / 0.8 mm.</p>
 <label>Local 270101_Sole.stl (optional override, left sole; mirrored for a right foot)<input id="stockFile" type="file" accept=".stl"></label>
 <div class="pairs"><label>Base / mm<input id="meshDepth" type="number" min="3" max="60" step="any" value="16" required></label><label>Smooth / mm<input id="fitSigma" type="number" min="3" max="15" step="any" value="7" required></label><label>Max rise / mm<input id="fitLimit" type="number" min="0" max="30" step="any" value="16" required></label></div>
 <p class="hint">Set rise to 0 for flat stock. Cleaned mesh may retain holes. Inspect fit and pressure before generation.</p>
@@ -56,20 +56,21 @@
 <label>Mapping mode<select id="mode"><option value="pressure">Pressure graded</option><option value="uniform">Uniform comparison</option></select></label>
 <label>Uniform normalized value<input id="uniform" type="number" value="0.5" min="0" max="1" step="0.05"></label>
 <div class="pairs">
-<label>Scale<input id="scale" type="number" min="0.1" max="10" step="0.01" value="1"></label>
-<label>Rotation / deg<input id="rotation" type="number" min="-360" max="360" value="0"></label>
-<label>Offset X / mm<input id="offset_x" type="number" min="-1000" max="1000" value="0"></label>
-<label>Offset Y / mm<input id="offset_y" type="number" min="-1000" max="1000" value="0"></label></div>
+<label>Scale<input id="scale" type="number" min="0.1" max="10" value="1" step="any"></label>
+<label>Rotation / deg<input id="rotation" type="number" min="-360" max="360" value="0" step="any"></label>
+<label>Offset X / mm<input id="offset_x" type="number" min="-1000" max="1000" value="0" step="any"></label>
+<label>Offset Y / mm<input id="offset_y" type="number" min="-1000" max="1000" value="0" step="any"></label></div>
 <label class="check"><input id="mirror" type="checkbox"> Mirror pressure X</label>
-<div class="pairs"><button type="button" id="centerPressure">Center on sole</button><button type="button" id="resetPressure">Reset transform</button></div>
-<p class="hint">Center shifts the positive-pressure bounds to the sole center without resizing. Check heel, toes and left/right in Top view.</p>
+<div class="pairs"><button type="button" id="matchPressure" class="signal">Match to foot</button><button type="button" id="centerPressure">Center on sole</button><button type="button" id="resetPressure">Reset transform</button></div>
+<p class="hint">Match compares the loaded area with the contact area of the scan and sets side, scale, rotation and offset. It runs after each fit. Center shifts the positive-pressure bounds to the sole center without resizing. Check heel, toes and left/right in Top view.</p>
 <p class="hint">Mirror -> rotate / scale about world origin -> translate. Continuous Gaussian preview / before offloading. Minimum display blur 4 mm. Red saturates at Maximum.</p>
 <div class="pairs"><label>Maximum / kPa<input id="pressure_max" type="number" min="1" max="5000" value="264.64" step="0.01"></label><label>Cutoff / %<input id="cutoff" type="number" min="0" max="99" value="3"></label><label>Smoothing / mm<input id="smoothing" type="number" min="0" max="20" value="5" step="0.5"></label></div>
 </section>
 <section hidden><h2 class="tab">05 / lattice & boundary</h2>
 <label>Sheet TPMS<select id="family"><option value="gyroid">Gyroid</option><option value="diamond">Diamond</option><option value="primitive">Primitive</option></select></label>
 <div class="pairs"><label>Cell min / mm<input id="cell_min" type="number" min="4" max="30" value="7" step="0.5"></label><label>Cell max / mm<input id="cell_max" type="number" min="4" max="30" value="15" step="0.5"></label><label>Wall min / mm<input id="thickness_min" type="number" min="0.4" max="5" value="0.75" step="0.05"></label><label>Wall max / mm<input id="thickness_max" type="number" min="0.4" max="5" value="2.5" step="0.05"></label><label>Bottom wall add / mm<input id="vertical" type="number" min="0" max="2" value="0.5" step="0.1"></label><label>Rim width / mm<input id="rim" type="number" min="0" max="8" value="2" step="0.5"></label></div>
-<p class="hint">Higher pressure -> thicker walls and smaller periods. Integrated phase approximation; rim is regenerated from the sole, not the embedded nTop shell.</p>
+<p class="hint">Higher pressure -> thicker walls and smaller periods. Integrated phase approximation.</p>
+<label class="check"><input id="solid_ears" type="checkbox"> Solid ears (no lattice inside)</label><p id="boundaryNote" class="hint"></p>
 <h2 class="tab">Optional / offloading approximation</h2>
 <label class="check"><input id="offload" type="checkbox"> Radial pressure subtraction</label>
 <div class="pairs"><label>Centre X / mm<input id="ulcer_x" type="number" min="-1000" max="1000" value="42.755" step="0.001"></label><label>Centre Y / mm<input id="ulcer_y" type="number" min="-1000" max="1000" value="165.264" step="0.001"></label><label>Support radius / mm<input id="ulcer_radius" type="number" min="1" max="80" value="20"></label><label>Strength / 0-1<input id="ulcer_strength" type="number" min="0" max="1" value="1" step="0.1"></label></div>
@@ -113,7 +114,7 @@
 <tr><th>2XL</th><td>300-305</td><td>47-48</td><td>12.5-13</td><td>14-14.5</td></tr>
 </tbody></table>
 <p>The letters differ: this tool uses its own estimated bands, so compare by foot length, not by letter. US women = US men + 1.5.</p>
-<p>Foot width is the JIS S 5037 men's EE value for that length (table ends at 300 mm), not a measured sandal width. Sole L x W is the 260805 preview sole at each size; the 270101 sole that gets cut is about 9% narrower at the same length (S: 259 x 96).</p>
+<p>Foot width is the JIS S 5037 men's EE value for that length (table ends at 300 mm), not a measured sandal width. Sole L x W is the 260805 sole, ears included, at each size.</p>
 <p>Sources: ASICS listings on <a href="https://www.amazon.com/asics-unisex-actibreeze-hybrid-sandal/dp/b0dplv91yk" target="_blank" rel="noopener">Amazon US</a> and <a href="https://www.amazon.co.jp/dp/B0G6HPH3HB" target="_blank" rel="noopener">Amazon JP</a>, <a href="https://shoe-fit.com/shoes/asics/asics-actibreeze-hybrid-sandal-2-unisex" target="_blank" rel="noopener">length conversion</a>, <a href="https://www.rakuten.ne.jp/gold/sunrise-shoes/shoes_size_jis.html" target="_blank" rel="noopener">JIS widths</a>.</p>
 </div>
 <div id="helpPanel" hidden><h2>Workflow</h2><p>1. Use local mode or connect to a deployed engine. Load the matched reference sole or a closed STL/OBJ in mm.</p><p>2. Align the foot in Top and Side views. Continue to register the reference or uploaded pressure map.</p><p>3. Adjust pressure normalization, TPMS walls, period range, rim and optional offloading. Confirm consent for server mode only, then generate.</p><p>4. Export STL plus JSON. Re-generate at finer resolution for fabrication. Check watertightness, disconnected pieces and minimum wall thickness in your modeling software / slicer.</p><p>This version is an approximate engine, not an exact nTop reproduction. Phase mapping, thickness, smoothing, rim and ulcer fields differ. No FE / material / medical validation is provided.</p></div>

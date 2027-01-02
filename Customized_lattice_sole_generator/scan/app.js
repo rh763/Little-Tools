@@ -34,7 +34,7 @@ let foot=null, footSource=null, step=0, loading=0, soleReady=false;
 const pages=[...document.querySelectorAll('aside > section')],tabs=[...$('steps').children];
 const legend=document.createElement('div');legend.id='legend';legend.hidden=true;$('gl').after(legend);
 import {field,ramp} from './field.js';
-import {align,sizing,registerStock,stockSide,cx,heel,pitched} from './registration.js';
+import {align,seat,sizing,registerStock,blankShift,matchPressure,stockSide,cx,heel,pitched} from './registration.js';
 import {outline} from './foot-profile.js';
 import {bands} from './plantar.js';
 let preview,stock,skip=false;
@@ -106,10 +106,13 @@ function updateCloud(){
 }
 const local=()=>$('compute').value==='local';
 let samples=[], pressureFile=null, pressureVersion=0;
-let fitting=false,activeFit=null,dirty=false;
+let fitting=false,activeFit=null,activeShell=null,dirty=false;
+const shellNow=()=>local()?activeShell:null;
 function controls(){
  navigation();
  for(const el of document.querySelectorAll('#footPanel input,#footPanel select,#defaultFoot,#sole,#compute,#pressure,#footMesh,#refFoot,#pose input,#resetPose'))el.disabled=busy||fitting||loading>0;
+ $('solid_ears').disabled=busy||!shellNow();$('rim').disabled=busy||!!shellNow();$('matchPressure').disabled=busy||fitting||loading>0||!foot||!samples.length;
+ $('boundaryNote').textContent=shellNow()?'Boundary: cut 260805 shell. Rim width is not used.':'Boundary: rim of the width above. Fit the sole in step 03 (Local) to use the 260805 shell.';
  redraw();$('remote').hidden=$('permission').hidden=$('delete').hidden=local();$('generate').disabled=busy||dirty||fitting||!pressureFile||(!local()&&(!connected||!$('consent').checked));for(const id of ['stl','json','delete'])$(id).disabled=!metadata||busy;$('connect').disabled=busy;$('reference').disabled=$('useFoot').disabled=reset.disabled=busy||fitting||loading>0;}
 function base(){return $('api').value.trim().replace(/\/$/,'')||location.origin;}
 async function request(path,options={}){const response=await fetch(base()+path,{...options,cache:'no-store'});if(!response.ok){let detail;try{detail=(await response.json()).detail;}catch{detail=response.statusText;}throw Error(typeof detail==='string'?detail:JSON.stringify(detail));}return response;}
@@ -165,7 +168,7 @@ async function loadPressure(upload){
   pressureFile=file;samples=rows;
   pressureRows=rows.filter((_,i)=>i%Math.max(1,Math.ceil(rows.length/12000))===0);
   note.textContent=`${upload?file.name:'Repository default'} / ${rows.length} samples`;
-  updateCloud();controls();
+  updateCloud();if(activeFit&&!dirty)placePressure();controls();
  }catch(e){if(version===pressureVersion){picker.value='';note.textContent=e.message;}}
 }
 picker.onchange=()=>loadPressure(picker.files[0]);
@@ -199,6 +202,20 @@ $('centerPressure').onclick=()=>{
   status(`Pressure shifted to X ${dx}, Y ${dy} mm. Verify heel and toe alignment.`);
  }catch(e){status(e.message);}
 };
+// Register the map to the scan's contact area, then carry it along with the foot position.
+function placePressure(){
+ const found=foot&&samples.length?matchPressure(foot.userData.scan,samples):null;
+ if(!found)return false;
+ const yaw=foot.rotation.z,c=Math.cos(yaw),s=Math.sin(yaw);
+ $('mirror').checked=found.mirror;
+ applyRegistration({scale:found.scale.toFixed(3),rotation:(found.rotation+yaw*180/Math.PI).toFixed(1),offset_x:(c*found.x-s*found.y+foot.position.x).toFixed(1),offset_y:(s*found.x+c*found.y+foot.position.y).toFixed(1)});
+ return true;
+}
+$('matchPressure').onclick=()=>{
+ if(busy)return;
+ const ok=placePressure();if(ok)$('points').checked=true;visibility();
+ status(ok?'Pressure matched to the foot contact area. Verify heel, toes and side in Top view.':'Could not match this map to the foot. Set the transform by hand.');
+};
 $('resetPressure').onclick=()=>{
  if(busy)return;
  $('mirror').checked=false;
@@ -218,8 +235,9 @@ $('generate').onclick=async()=>{
  let g;
  if(local()){
   if(!$('sole').files.length&&!soleObject)showSole(await (await reference()).arrayBuffer(),'stl');
+  if(activeShell)p.solid_ears=$('solid_ears').checked;
   const data=await localMesh(p);
-  metadata=data.metadata;
+  metadata=data.metadata;metadata.boundary=activeShell?'260805 shell':'rim';
   if(p.mode==='pressure')metadata.pressure_source=picker.files.length?'uploaded':'repository default';
   g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(data.positions,3));
@@ -259,7 +277,7 @@ function localMesh(p){
    else if(data.progress!==undefined)status(typeof data.progress==='number'?`Implicit layers: ${data.progress}%`:data.progress);
    else resolve(data);
   };
-  worker.postMessage({triangles,rows:samples,p},[triangles.buffer]);
+  worker.postMessage({triangles,shell:activeShell,rows:samples,p},[triangles.buffer]);
  }).finally(()=>{worker.terminate();$('cancel').hidden=true;$('cancel').onclick=null;});
 }
 $('compute').onchange=()=>{ $('consent').checked=false;controls();status(local()?'Local mode. Generate with the reference or your own sole.':'Connect an engine and confirm upload consent.'); };
@@ -271,7 +289,7 @@ import {mountCamera} from './foot-camera.js';
 import {cleanScan} from './plantar.js';
 mountCamera($('reference'),outputMesh);
 function clearFit(){
- activeFit=null;dirty=false;
+ activeFit=activeShell=null;dirty=false;
  clearFitButtons();
  $('footInfo').textContent='';
 }
@@ -283,7 +301,7 @@ $('plantarPanel').onchange=$('footPanel').onchange=()=>{
 function clearFitButtons(){$('blankSTL').disabled=$('cleanSTL').disabled=true;}
 async function loadFoot(file,sample=true){
  const fixedSample=!file&&sample&&$('footSide').value==='Right fixed';
- $('pitch').value=0;$('footSize').value='auto';$('stockLength').value='';
+ $('pitch').value=0;$('meshDepth').value=$('meshDepth').defaultValue;$('footSize').value='auto';$('stockLength').value='';
  loading++;dispose(foot);foot=footSource=null;controls();
  try{
   if(file?.size>40*1024*1024)throw Error('Foot mesh exceeds 40 MB.');
@@ -318,7 +336,7 @@ $('footSide').onchange=()=>{if(!$('footMesh').files.length)loadFoot(null,true);}
 $('defaultFoot').onclick=()=>{$('footMesh').value='';loadFoot(null,true);};
 $('pose').oninput=()=>{placeFoot();if(activeFit){dirty=true;clearFitButtons();$('footInfo').textContent='Apply fit again after moving the foot.';}invalidate();};
 $('pitch').oninput=()=>$('pose').oninput();
-$('resetPose').onclick=()=>{$('pitch').value=0;for(const el of $('pose').querySelectorAll('input'))el.value=0;$('pose').oninput();};
+$('resetPose').onclick=()=>{$('pitch').value=0;$('meshDepth').value=$('meshDepth').defaultValue;refreshSize();for(const el of $('pose').querySelectorAll('input'))el.value=0;$('pose').oninput();};
 for(const id of ['toeAxis','weldGrid'])$(id).onchange=()=>{try{previewFoot();}catch(e){status(e.message);}controls();};
 async function sampleScan(left){
  const fixed=$('footSide').value==='Right fixed';
@@ -336,6 +354,7 @@ $('useFoot').onclick=async()=>{
   fitting=true;dirty=!!activeFit;clearFitButtons();invalidate();
   if(file&&!/\.(obj|stl)$/i.test(file.name))throw Error('Choose a foot STL or OBJ.');
   if(file?.size>40*1024*1024)throw Error('Foot mesh exceeds 40 MB.');
+  if(!preview)throw Error('260805 sole and shell unavailable. Reload the page.');
   const left=$('footSide').value==='Left';
   for(const el of $('plantarPanel').querySelectorAll('input[type=number]'))if(!el.checkValidity())throw Error('Check '+el.parentElement.textContent);
   info.textContent='Sampling aligned plantar surface...';
@@ -345,21 +364,24 @@ $('useFoot').onclick=async()=>{
   const scan=foot.userData.scan;
   const fit={...sizingNow(),center:cx,min:heel};fit.stockLength=fit.length;fit.offset=(fit.length-scan.length)/2;
   const settings={...pose(),left,cy:fit.cy,size:$('footSize').value,depth:+$('meshDepth').value,sigma:+$('fitSigma').value,limit:+$('fitLimit').value,stock:fit.length,source:input?.name||'270101_Sole.stl'};
-  const triangles=registerStock(template.attributes.position.array,fit,left,settings.depth);
-  const cut=await cutStock(triangles,scan,settings);fit.positions=cut.positions;
+  const blank=registerStock(template.attributes.position.array,fit,left,settings.depth,blankShift);
+  const [sole,shell]=preview.children.map(o=>registerStock(o.geometry.attributes.position.array.slice(),fit,left,settings.depth));
+  // The same foot surface trims the body (260805 + uncut 270101) and the shell.
+  const cut=await cutStock(blank,sole,scan,settings);
+  info.textContent='Cutting shell...';
+  const cutShell=await cutStock(shell,blank,scan,settings,'shell');
+  fit.positions=cut.positions;
   const size=outputMesh(fit.positions,'use','fitted');
   activeFit={...settings,selected:fit.selected,stockLength:fit.stockLength,scanLength:scan.length,scanWidth:scan.width,axis:scan.axis,removed:scan.removed,thinnest:cut.thinnest,pierced:cut.pierced};
+  activeShell=cutShell.positions;
   $('cleanSTL').onclick=()=>outputMesh(scan.mesh,'clean','clean-foot');
   $('blankSTL').onclick=()=>download($('sole').files[0],'fitted-sole.stl');
   $('blankSTL').disabled=$('cleanSTL').disabled=false;
-  if(!picker.files.length){
-   $('mirror').checked=left;
-   const scale=Math.round(fit.scale*100)/100;
-   applyRegistration({scale,rotation:0,offset_x:Math.round(fit.center*(1-(left?-scale:scale))),offset_y:Math.round(fit.min*(1-scale))});
-  }
+  placeFoot();const matched=placePressure();
   info.textContent=`${file?'Scan':'Sample'} ${scan.axis}: ${scan.length.toFixed(1)} x ${scan.width.toFixed(1)} mm; removed ${scan.removed} faces. Suggested ${fit.suggested||'out of range'}, using ${fit.selected}. Solid ${size} mm.`;
   if(cut.thinnest!==null)info.textContent+=` Thinnest cut area about ${cut.thinnest.toFixed(1)} mm.`;
-  if(cut.pierced)info.textContent+=` Warning: foot cuts through the sole over about ${cut.pierced} mm2. Raise Z or Base.`;
+  if(!matched)info.textContent+=' Warning: pressure not matched, set it by hand in step 04.';
+  if(cut.pierced>=5)info.textContent+=` Warning: foot cuts through the sole over about ${Math.round(cut.pierced)} mm2. Raise Z or Base.`;
   else if(cut.thinnest!==null&&cut.thinnest<5)info.textContent+=' Warning: under 5 mm left for lattice. Raise Z or Base.';
   if(fit.offset<3||scan.width>parseFloat(size))info.textContent+=' Warning: check overhang / insufficient clearance.';
  }catch(e){info.textContent=e.message;}
@@ -391,7 +413,7 @@ async function stockData(){
  if(response)return response.arrayBuffer();
  throw Error('270101_Sole.stl missing. Select the local blank above. Preview geometry is never substituted.');
 }
-function cutStock(triangles,scan,settings){
+function cutStock(triangles,extra,scan,settings,part){
  const worker=new Worker(new URL('./local-worker.js',import.meta.url),{type:'module'});
  return new Promise((resolve,reject)=>{
   worker.onerror=e=>reject(Error(e.message));
@@ -402,7 +424,7 @@ function cutStock(triangles,scan,settings){
    if(indices.length>1500000)return reject(Error('Cut exceeds local mesh limit.'));
    resolve({thinnest:data.thinnest,pierced:data.pierced,positions:Float32Array.from({length:indices.length*3},(_,i)=>positions[3*indices[Math.floor(i/3)]+i%3])});
   };
-  worker.postMessage({triangles,rows:[],p:{scan,settings,resolution:1,mode:'uniform',uniform:0,cell_min:10,cell_max:10}},[triangles.buffer]);
+  worker.postMessage({triangles,extra,rows:[],p:{scan,settings,part,resolution:.8,mode:'uniform',uniform:0,cell_min:10,cell_max:10}});
  }).finally(()=>worker.terminate());
 }
 function refreshSize(){
@@ -423,9 +445,10 @@ for(const size of Object.keys(bands)){
 $('autoAlign').onclick=()=>{
  if(!stock||!foot)return status('260805 preview or scan unavailable.');
  try{
-  const values=align(foot.userData.scan,stock,sizingNow(),leftSide());
+  const size=sizingNow(),values=align(foot.userData.scan,stock,size,leftSide());
+  Object.assign(values,seat(foot.userData.scan,preview.children[0].geometry.attributes.position.array,size,leftSide(),values));
   for(const [id,value] of Object.entries(values))$(id).value=value;
-  $('pose').oninput();fit(true);status('Check heel, arch and toe clearance from Side.');
+  refreshSize();$('pose').oninput();fit(true);status('Check heel, arch and toe clearance from Side.');
  }catch(e){status(e.message);}
 };
 async function loadPreview(){
