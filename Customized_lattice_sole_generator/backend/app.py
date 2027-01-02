@@ -20,7 +20,7 @@ executor = ThreadPoolExecutor(max_workers=1)
 jobs = {}
 TTL = 900
 MAX_UPLOAD = 25 * 1024 * 1024
-REFERENCE = ROOT / 'resources/local_analysis/reference_geometry/sole_remeshed_main407_5mm.stl'
+REFERENCE = next((p for p in (ROOT / 'resources' / d / 'sole_remeshed_main407_5mm.stl' for d in ('sole solid model', 'local_analysis/reference_geometry')) if p.exists()), ROOT / 'resources/sole solid model/sole_remeshed_main407_5mm.stl')
 
 
 def purge():
@@ -118,7 +118,17 @@ async def private_results(request, call_next):
 def index(): return FileResponse(ROOT / 'scan.html')
 
 app.mount('/scan', StaticFiles(directory=ROOT / 'scan'), name='scan')
-app.mount('/resources/local_analysis/reference_geometry', StaticFiles(directory=REFERENCE.parent), name='geometry')
+app.mount('/resources/local_analysis/reference_geometry', StaticFiles(directory=ROOT / 'resources/local_analysis/reference_geometry'), name='geometry')
+
+# Named soles only: foot scans and the nTop file in resources/ are not served.
+SOLES = ('260805_Sole.stl', '260805_Sole Shell.stl', '270101_Sole.stl', REFERENCE.name)
+
+
+@app.get('/resources/sole solid model/{name}')
+def sole_model(name: str):
+    path = ROOT / 'resources/sole solid model' / name
+    if name not in SOLES or not path.exists(): raise HTTPException(404, 'Not available')
+    return FileResponse(path, media_type='application/octet-stream')
 
 
 app.mount('/frontend', StaticFiles(directory=ROOT / 'frontend'), name='frontend')
