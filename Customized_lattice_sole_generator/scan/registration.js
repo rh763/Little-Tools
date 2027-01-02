@@ -9,13 +9,15 @@ export function sizing(scan,size,stock){
  const length=scale*referenceLength;
  return {suggested,selected,scale,length,cy:heel+length/2};
 }
+// 260805_Sole, its shell and 270101_Sole are all modelled as LEFT soles: mirror X for a right foot.
+export const stockSide=left=>left?1:-1;
 export function registerStock(p,{length,cy},left,depth){
  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);
  for(let i=0;i<p.length;i++){const k=i%3;lo[k]=Math.min(lo[k],p[i]);hi[k]=Math.max(hi[k],p[i]);}
  if(!(hi[1]-lo[1]>hi[0]-lo[0]&&hi[1]-lo[1]>=80&&hi[1]-lo[1]<=420))throw Error('Expected mm, toes +Y.');
  const scale=length/(hi[1]-lo[1]);
  for(let i=0;i<p.length;i+=3){
-  p[i]=cx+(left?-1:1)*scale*(p[i]-(lo[0]+hi[0])/2);
+  p[i]=cx+stockSide(left)*scale*(p[i]-(lo[0]+hi[0])/2);
   p[i+1]=cy+scale*(p[i+1]-(lo[1]+hi[1])/2);
   p[i+2]=(p[i+2]-lo[2])*scale-depth;
  }
@@ -35,7 +37,7 @@ export function align(scan,stock,fit,left){
   const y=((i+.5)/100-.5)*scan.length;
   const [l,r]=stock.rows[Math.round((y/fit.length+.5)*(stock.rows.length-1))]||[];
   if(l===undefined)continue;
-  centers.push([y,(left?-1:1)*((l+r)/2-stock.center)*fit.length/stock.length-(rows[i][0]+rows[i][1])/2]);
+  centers.push([y,stockSide(left)*((l+r)/2-stock.center)*fit.length/stock.length-(rows[i][0]+rows[i][1])/2]);
  }
  const mean=k=>centers.reduce((s,v)=>s+v[k],0)/centers.length;
  const y=mean(0),x=mean(1);

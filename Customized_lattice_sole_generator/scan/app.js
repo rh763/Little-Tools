@@ -34,7 +34,7 @@ let foot=null, footSource=null, step=0, loading=0, soleReady=false;
 const pages=[...document.querySelectorAll('aside > section')],tabs=[...$('steps').children];
 const legend=document.createElement('div');legend.id='legend';legend.hidden=true;$('gl').after(legend);
 import {field,ramp} from './field.js';
-import {align,sizing,registerStock,cx,heel,pitched} from './registration.js';
+import {align,sizing,registerStock,stockSide,cx,heel,pitched} from './registration.js';
 import {outline} from './foot-profile.js';
 import {bands} from './plantar.js';
 let preview,stock,skip=false;
@@ -48,10 +48,13 @@ function visibility(){
  if(soleObject)soleObject.visible=!(step===5&&resultObject);
  if(preview)preview.visible=!!previewing();
  if(previewing())soleObject.visible=false;
- $('sizes').hidden=step!==1;
+ $('sizes').hidden=step!==1;if(step!==1)showSizes(false);
  if(cloud)cloud.visible=step>=3&&$('points').checked;
  legend.hidden=!cloud?.visible;redraw();
 }
+function showSizes(open){$('sizePanel').hidden=!open;$('sizeInfo').setAttribute('aria-expanded',String(open));}
+$('sizeInfo').onclick=()=>showSizes($('sizePanel').hidden);
+$('sizeClose').onclick=()=>{showSizes(false);$('sizeInfo').focus();};
 function navigation(){
  const locked=busy||fitting||loading>0;
  const ready=soleReady&&pressureFile&&foot&&(step!==2||skip||activeFit&&!dirty);
@@ -310,6 +313,8 @@ function previewFoot(){
 }
 $('footMesh').onchange=()=>loadFoot($('footMesh').files[0]);
 $('refFoot').onclick=()=>{$('footMesh').value='';$('footSide').value='Right fixed';loadFoot();};
+// Without an uploaded scan, switch the sample too so foot and sole stay on the same side.
+$('footSide').onchange=()=>{if(!$('footMesh').files.length)loadFoot(null,true);};
 $('defaultFoot').onclick=()=>{$('footMesh').value='';loadFoot(null,true);};
 $('pose').oninput=()=>{placeFoot();if(activeFit){dirty=true;clearFitButtons();$('footInfo').textContent='Apply fit again after moving the foot.';}invalidate();};
 $('pitch').oninput=()=>$('pose').oninput();
@@ -403,9 +408,9 @@ function cutStock(triangles,scan,settings){
 function refreshSize(){
  if(!foot||!preview)return;
  const f=sizingNow(),s=f.length/stock.length;
- preview.scale.set(leftSide()?-s:s,s,s);
+ preview.scale.set(stockSide(leftSide())*s,s,s);
  preview.position.set(cx,f.cy,-(+$('meshDepth').value||16));
- for(const button of $('sizes').children){
+ for(const button of $('sizes').querySelectorAll('button[value]')){
   const selected=button.value===f.selected&&!$('stockLength').value;
   button.setAttribute('aria-pressed',String(selected));button.className=selected?'signal':'';
  }
@@ -434,6 +439,11 @@ async function loadPreview(){
    if(!group.children.length){
     stock=outline([g.attributes.position.array]);g.computeBoundingBox();
     stock.center=g.boundingBox.getCenter(new THREE.Vector3()).x;stock.bottom=g.boundingBox.min.z;
+    const width=g.boundingBox.max.x-g.boundingBox.min.x;
+    for(const cell of document.querySelectorAll('#sizePanel [data-size]')){
+     const {length}=sizing({length:0},cell.dataset.size);
+     cell.textContent=`${length.toFixed(0)} x ${(width*length/stock.length).toFixed(0)}`;
+    }
    }
    g.translate(-stock.center,-stock.min-stock.length/2,-stock.bottom);
    group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x939399,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide})));

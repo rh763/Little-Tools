@@ -45,7 +45,7 @@
 </div></section>
 <section hidden id="plantarPanel"><h2 class="tab">03 / custom plantar surface</h2>
 <p class="hint">Cut a closed 270101_Sole.stl (mm, Z up, toes +Y) with the aligned scan. Base sets the contact level above the bottom. Verify arch and remaining thickness in Side view. Implicit approximation / 1 mm.</p>
-<label>Local 270101_Sole.stl (optional override)<input id="stockFile" type="file" accept=".stl"></label>
+<label>Local 270101_Sole.stl (optional override, left sole; mirrored for a right foot)<input id="stockFile" type="file" accept=".stl"></label>
 <div class="pairs"><label>Base / mm<input id="meshDepth" type="number" min="3" max="60" step="any" value="16" required></label><label>Smooth / mm<input id="fitSigma" type="number" min="3" max="15" step="any" value="7" required></label><label>Max rise / mm<input id="fitLimit" type="number" min="0" max="30" step="any" value="16" required></label></div>
 <p class="hint">Set rise to 0 for flat stock. Cleaned mesh may retain holes. Inspect fit and pressure before generation.</p>
 <button id="useFoot" class="signal">Clean scan + fit sole</button>
@@ -89,7 +89,33 @@
 <div class="pairs flow"><button id="back" disabled>Back</button><button id="next" class="signal" disabled>Continue</button></div>
 </aside><div class="view"><canvas id="gl" aria-label="3D sole preview"></canvas>
 <div class="status" id="status" role="status" aria-live="polite">Connect the engine, or upload a sole for local preview.</div>
-<div id="sizes" hidden style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#fff;padding:6px;border-radius:10px"></div><div class="vtop"><button id="fit">Fit</button><button id="top">Top</button><button id="side">Side</button><label class="check"><input id="showFoot" type="checkbox" checked> Foot</label><label class="check" hidden><input id="points" type="checkbox"> Pressure</label><label class="check" hidden><input id="wire" type="checkbox"> Wire</label></div>
+<div id="sizes" hidden style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#fff;padding:6px;border-radius:10px"><button type="button" id="sizeInfo" class="qi" aria-label="Size chart" title="Size chart" aria-expanded="false" aria-controls="sizePanel">i</button></div><div class="vtop"><button id="fit">Fit</button><button id="top">Top</button><button id="side">Side</button><label class="check"><input id="showFoot" type="checkbox" checked> Foot</label><label class="check" hidden><input id="points" type="checkbox"> Pressure</label><label class="check" hidden><input id="wire" type="checkbox"> Wire</label></div>
+<div id="sizePanel" role="region" aria-label="Size chart" hidden>
+<button type="button" id="sizeClose">Close</button><h2>Size chart</h2>
+<table><caption>Sizes in this tool</caption>
+<thead><tr><th>Size</th><th>Foot length mm</th><th>Foot width mm</th><th>EU</th><th>US men</th><th>US women</th><th>Sole L x W mm</th></tr></thead>
+<tbody>
+<tr><th>XS</th><td>225-235</td><td>96-98</td><td>36-37.5</td><td>4-5</td><td>5.5-6.5</td><td data-size="XS">-</td></tr>
+<tr><th>S</th><td>240-250</td><td>99-102</td><td>38-39.5</td><td>5.5-6.5</td><td>7-8</td><td data-size="S">-</td></tr>
+<tr><th>M</th><td>255-270</td><td>103-107</td><td>40.5-42.5</td><td>7.5-9</td><td>9-10.5</td><td data-size="M">-</td></tr>
+<tr><th>L</th><td>275-285</td><td>108-110</td><td>43.5-45</td><td>9.5-11</td><td>11-12.5</td><td data-size="L">-</td></tr>
+<tr><th>XL</th><td>290-305</td><td>112+</td><td>46-48</td><td>11.5-13</td><td>13-14.5</td><td data-size="XL">-</td></tr>
+</tbody></table>
+<table><caption>ASICS Actibreeze Hybrid Sandal 2 label sizes</caption>
+<thead><tr><th>Size</th><th>Foot length mm</th><th>EU</th><th>US men</th><th>US women</th></tr></thead>
+<tbody>
+<tr><th>2XS</th><td>225-230</td><td>35.5-37</td><td>3.5-4.5</td><td>5-6</td></tr>
+<tr><th>XS</th><td>235-245</td><td>37.5-39</td><td>5-6</td><td>6.5-7.5</td></tr>
+<tr><th>S</th><td>250-255</td><td>39.5-40.5</td><td>6.5-7.5</td><td>8-9</td></tr>
+<tr><th>M</th><td>260-270</td><td>41-42.5</td><td>8-9</td><td>9.5-10.5</td></tr>
+<tr><th>L</th><td>275-280</td><td>43-44.5</td><td>9.5-10.5</td><td>11-12</td></tr>
+<tr><th>XL</th><td>285-295</td><td>45-46.5</td><td>11-12</td><td>12.5-13.5</td></tr>
+<tr><th>2XL</th><td>300-305</td><td>47-48</td><td>12.5-13</td><td>14-14.5</td></tr>
+</tbody></table>
+<p>The letters differ: this tool uses its own estimated bands, so compare by foot length, not by letter. US women = US men + 1.5.</p>
+<p>Foot width is the JIS S 5037 men's EE value for that length (table ends at 300 mm), not a measured sandal width. Sole L x W is the 260805 preview sole at each size; the 270101 sole that gets cut is about 9% narrower at the same length (S: 259 x 96).</p>
+<p>Sources: ASICS listings on <a href="https://www.amazon.com/asics-unisex-actibreeze-hybrid-sandal/dp/b0dplv91yk" target="_blank" rel="noopener">Amazon US</a> and <a href="https://www.amazon.co.jp/dp/B0G6HPH3HB" target="_blank" rel="noopener">Amazon JP</a>, <a href="https://shoe-fit.com/shoes/asics/asics-actibreeze-hybrid-sandal-2-unisex" target="_blank" rel="noopener">length conversion</a>, <a href="https://www.rakuten.ne.jp/gold/sunrise-shoes/shoes_size_jis.html" target="_blank" rel="noopener">JIS widths</a>.</p>
+</div>
 <div id="helpPanel" hidden><h2>Workflow</h2><p>1. Use local mode or connect to a deployed engine. Load the matched reference sole or a closed STL/OBJ in mm.</p><p>2. Align the foot in Top and Side views. Continue to register the reference or uploaded pressure map.</p><p>3. Adjust pressure normalization, TPMS walls, period range, rim and optional offloading. Confirm consent for server mode only, then generate.</p><p>4. Export STL plus JSON. Re-generate at finer resolution for fabrication. Check watertightness, disconnected pieces and minimum wall thickness in your modeling software / slicer.</p><p>This version is an approximate engine, not an exact nTop reproduction. Phase mapping, thickness, smoothing, rim and ulcer fields differ. No FE / material / medical validation is provided.</p></div>
 <div class="dims">mm / Z up / foot along Y</div></div></main>
 <footer>Customized lattice sole / research prototype / original Voronoi tool remains unchanged</footer>
