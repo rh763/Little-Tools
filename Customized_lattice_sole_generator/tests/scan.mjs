@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
+import {registerStock,sizing} from '../scan/registration.js';
 import {cleanScan,fitBlank,recommend} from '../scan/plantar.js';
 import {loft} from '../scan/foot-profile.js';
-const raw=readFileSync('resources/local_analysis/reference_geometry/sole_remeshed_main407_5mm.stl');
+const name='sole_remeshed_main407_5mm.stl';
+const current='resources/sole solid model/'+name;
+const raw=readFileSync(existsSync(current)?current:'resources/local_analysis/reference_geometry/'+name);
 const t=new Float32Array(raw.readUInt32LE(80)*9);
 for(let i=0;i<t.length;i++)t[i]=raw.readFloatLE(96+Math.floor(i/9)*50+i%9*4);
 const foot=loft(Array(240).fill([0,90]),null,240,14,128);
@@ -18,8 +21,37 @@ for(const left of [false,true]){
   assert(!edges.has(key));edges.add(key);max=Math.max(max,p[i+3*j+2]);
  }
  assert(max>7);for(const e of edges)assert(edges.has(e.split(':').reverse().join(':')));
- globalThis.self??={postMessage(d){if(d.error)throw Error(d.error);if(d.metadata)assert(d.metadata.triangles>0);}};
+ let result;
+ globalThis.self??={};
+ self.postMessage=d=>{if(d.error)throw Error(d.error);if(d.indices)result=d;};
  await import('../scan/local-worker.js');
+ const fit=sizing(scan,'auto');
+ assert.equal(fit.selected,'S');
+ const triangles=registerStock(p.slice(),fit,left,10);
+ const settings={cy:fit.cy,dx:0,dy:0,dz:-2,pitch:1,yaw:2,sigma:7,limit:16};
+ await self.onmessage({data:{triangles,rows:[],p:{scan,settings,resolution:1,mode:'uniform',uniform:0,cell_min:10,cell_max:10}}});
+ assert(result?.indices.length>0);
+ assert(result.positions.every(Number.isFinite));
+ assert(result.indices.every(i=>i*3<result.positions.length));
+ result=null;
  await self.onmessage({data:{triangles:p,rows:[],p:{resolution:1.2,cell_min:7,cell_max:15,mode:'uniform',uniform:.5,thickness_min:.75,thickness_max:2.5,vertical:.5,rim:2,family:'gyroid'}}});
+ assert(result?.metadata.triangles>0);
 }
+// Requested wall in mm must match the wall actually built (volume / minimal-surface area).
+// 20 x 200 x 20 mm = 80000 mm3.
+const box=loft(Array(200).fill([0,80]),null,100,20,64);
+let out;self.postMessage=d=>{if(d.error)throw Error(d.error);if(d.indices)out=d;};
+for(const [family,area] of [['gyroid',3.0915],['diamond',3.8378],['primitive',2.3451]]){
+ await self.onmessage({data:{triangles:box.slice(),rows:[],p:{resolution:.5,cell_min:10,cell_max:10,mode:'uniform',uniform:0,thickness_min:1,thickness_max:1,vertical:0,rim:0,family}}});
+ const wall=out.metadata.volume_mm3/80000*10/area;
+ assert(Math.abs(wall-1)<.15,`${family} wall ${wall}`);assert(out.metadata.watertight);
+ // Walls sharing a grid cell must stay separate instead of welding together.
+ const count=new Map(),ix=out.indices;
+ for(let i=0;i<ix.length;i++){const a=ix[i],b=ix[i%3===2?i-2:i+1],key=Math.min(a,b)*1e7+Math.max(a,b);count.set(key,(count.get(key)||0)+1);}
+ const shared=[...count.values()].filter(n=>n>2).length;
+ assert(shared<count.size*.002,`${family} shared edges ${shared} of ${count.size}`);
+}
+// A solid fill must reproduce the input volume, not shrink it.
+await self.onmessage({data:{triangles:box.slice(),rows:[],p:{resolution:1.2,cell_min:10,cell_max:10,mode:'uniform',uniform:0,thickness_min:200,thickness_max:200,vertical:0,rim:0,family:'gyroid'}}});
+assert(Math.abs(out.metadata.volume_mm3/80000-1)<.01);
 console.log('Fitted solids and local lattice passed');
