@@ -54,4 +54,23 @@ for(const [family,area] of [['gyroid',3.0915],['diamond',3.8378],['primitive',2.
 // A solid fill must reproduce the input volume, not shrink it.
 await self.onmessage({data:{triangles:box.slice(),rows:[],p:{resolution:1.2,cell_min:10,cell_max:10,mode:'uniform',uniform:0,thickness_min:200,thickness_max:200,vertical:0,rim:0,family:'gyroid'}}});
 assert(Math.abs(out.metadata.volume_mm3/80000-1)<.01);
+// Foot and sole must be the same side: the toe tip leans medially (-X right, +X left).
+function tip(p){
+ let lo=Infinity,hi=-Infinity,y0=Infinity,y1=-Infinity,sum=0,n=0;
+ for(let i=0;i<p.length;i+=3){lo=Math.min(lo,p[i]);hi=Math.max(hi,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1]);}
+ for(let i=0;i<p.length;i+=3)if(p[i+1]>y1-.03*(y1-y0)){sum+=p[i];n++;}
+ return (sum/n-(lo+hi)/2)/(hi-lo);
+}
+function load(path){
+ const raw=readFileSync(path),p=new Float32Array(raw.readUInt32LE(80)*9);
+ for(let i=0;i<p.length;i++)p[i]=raw.readFloatLE(96+Math.floor(i/9)*50+i%9*4);
+ return p;
+}
+const right=cleanScan([load('resources/feet scan/202606111324r_fixed.stl')],'+X',false,.6);
+assert(tip(right.mesh)<-.05);
+for(const file of ['260805_Sole','270101_Sole']){
+ const blank=load(`resources/sole solid model/${file}.stl`),fit=sizing(right,'auto');
+ assert(tip(registerStock(blank.slice(),fit,false,16))<-.05,file+' right');
+ assert(tip(registerStock(blank.slice(),fit,true,16))>.05,file+' left');
+}
 console.log('Fitted solids and local lattice passed');
