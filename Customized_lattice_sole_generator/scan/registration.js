@@ -40,9 +40,9 @@ export function align(scan,stock,fit,left){
  const yaw=Math.round(Math.max(-12,Math.min(12,-Math.atan(slope)*180/Math.PI))*2)/2;
  return {footX:Math.round((x+y*Math.sin(yaw*Math.PI/180))*2)/2,footY:0,footZ:0,yaw};
 }
-// Seat the foot on the 260805 top surface: the tilt whose plantar surface follows that top best,
-// and the base height (contact level above the sole bottom) that goes with it.
-export function seat(scan,sole,fit,left,{footX,footY,yaw}){
+// Base height (contact level above the sole bottom) at which the foot, at the given tilt,
+// best meets the 260805 top surface.
+export function seat(scan,sole,fit,left,{footX,footY,yaw,pitch}){
  const p=registerStock(sole.slice(),fit,left,0),top=new Map(),points=[];
  for(let i=0;i<p.length;i+=3){
   const key=Math.round(p[i]/4)+1000*Math.round(p[i+1]/4);
@@ -51,15 +51,10 @@ export function seat(scan,sole,fit,left,{footX,footY,yaw}){
  // Under the foot only; raised edges, ears and toe spring are not contact surface.
  for(const q of top.values())if(Math.abs(q[0]-cx)<22*fit.scale&&q[1]-fit.cy>-95*fit.scale&&q[1]-fit.cy<75*fit.scale)points.push(q);
  if(points.length<50)return null;
- let best=null;
- for(let k=-16;k<=8;k++){
-  const pitch=k/2,cut=cutter(scan,{cy:fit.cy,dx:footX,dy:footY,dz:0,pitch,yaw,sigma:7,limit:16});
-  const gap=points.map(([x,y,z])=>z-cut(x,y)).sort((a,b)=>a-b),base=gap[gap.length>>1];
-  const error=gap.reduce((s,v)=>s+Math.min(5,Math.abs(v-base)),0)/gap.length;
-  if(!best||error<best.error)best={pitch,base,error};
- }
+ const cut=cutter(scan,{cy:fit.cy,dx:footX,dy:footY,dz:0,pitch,yaw,sigma:7,limit:16});
+ const gap=points.map(([x,y,z])=>z-cut(x,y)).sort((a,b)=>a-b);
  // Keep at least 8 mm under the lowest point for lattice.
- return {pitch:best.pitch,meshDepth:Math.round(2*Math.max(8,Math.min(30,best.base)))/2};
+ return Math.round(2*Math.max(8,Math.min(30,gap[gap.length>>1])))/2;
 }
 // Rotate around the same mid-foot pivot in the viewer and the cutting field.
 export function pitched(scan,pitch){

@@ -76,8 +76,8 @@ for(const file of ['260805_Sole','270101_Sole']){
 // Full flow: seat the foot, cut body and shell, match pressure, keep the shell solid in the lattice.
 const S='resources/sole solid model/',sole=load(S+'260805_Sole.stl'),fit=sizing(right,'auto');
 const stock=outline([sole]);let a=Infinity,b=-Infinity;for(let i=0;i<sole.length;i+=3){a=Math.min(a,sole[i]);b=Math.max(b,sole[i]);}stock.center=(a+b)/2;
-const pose=align(right,stock,fit,false),{pitch,meshDepth:depth}=seat(right,sole,fit,false,pose);
-assert(pitch<-2&&pitch>-8,'pitch '+pitch);assert(depth>=8&&depth<=16,'depth '+depth);
+const pitch=-3,pose=align(right,stock,fit,false),depth=seat(right,sole,fit,false,{...pose,pitch});
+assert(depth>=8&&depth<=16,'depth '+depth);
 const blank=registerStock(load(S+'270101_Sole.stl'),fit,false,depth,blankShift),body=registerStock(sole.slice(),fit,false,depth),shell=registerStock(load(S+'260805_Sole Shell.stl'),fit,false,depth);
 const cutting={scan:right,settings:{cy:fit.cy,dx:pose.footX,dy:pose.footY,dz:0,yaw:pose.yaw,pitch,sigma:7,limit:16},resolution:.8,mode:'uniform',uniform:0,cell_min:10,cell_max:10};
 const flat=r=>Float32Array.from({length:r.indices.length*3},(_,i)=>r.positions[3*r.indices[Math.floor(i/3)]+i%3]);
@@ -94,4 +94,28 @@ for(const solid_ears of [false,true]){
  assert(out.metadata.watertight);assert.equal(out.metadata.components,1);volume.push(out.metadata.volume_mm3);
 }
 assert(volume[1]>volume[0]);
+// Probe the exported mesh: the shell ring and both ears must be filled, the rest must not.
+function spans(t,step){
+ const hits=new Map();
+ for(let i=0;i<t.length;i+=9){
+  const [ax,ay,az,bx,by,bz,cx,cy,cz]=t.subarray(i,i+9),det=(bx-ax)*(cy-ay)-(cx-ax)*(by-ay);if(!det)continue;
+  for(let X=Math.ceil(Math.min(ax,bx,cx)/step-.137);(X+.137)*step<=Math.max(ax,bx,cx);X++)for(let Y=Math.ceil(Math.min(ay,by,cy)/step-.291);(Y+.291)*step<=Math.max(ay,by,cy);Y++){
+   const x=(X+.137)*step,y=(Y+.291)*step,u=((x-ax)*(cy-ay)-(y-ay)*(cx-ax))/det,v=((y-ay)*(bx-ax)-(x-ax)*(by-ay))/det;
+   if(u<0||v<0||u+v>1)continue;
+   const key=X+','+Y;if(!hits.has(key))hits.set(key,[]);hits.get(key).push(az+u*(bz-az)+v*(cz-az));
+  }
+ }
+ for(const q of hits.values())q.sort((a,b)=>a-b);return hits;
+}
+const has=(q,z)=>!!q&&q.filter(v=>v<z).length%2===1;
+const made=spans(flat(out),2.5),ring=spans(cutShell,2.5),whole=spans(cutBody,2.5);
+const tally={ring:[0,0],ears:[0,0],core:[0,0]};
+for(const [key,q] of whole)for(let z=q[0]+1.5;z<q[q.length-1]-1.5;z+=1.5){
+ if(!has(q,z-1.5)||!has(q,z+1.5))continue;
+ const w=ring.get(key),kind=has(w,z-1.5)&&has(w,z+1.5)?'ring':w?.length>2&&z>w[0]+1.5&&z<w[w.length-1]-1.5?'ears':w?null:'core';
+ if(kind){tally[kind][1]++;if(has(made.get(key),z))tally[kind][0]++;}
+}
+const filled=k=>tally[k][0]/tally[k][1];
+console.log('filled',Object.fromEntries(Object.keys(tally).map(k=>[k,filled(k).toFixed(3)+' of '+tally[k][1]])));
+assert(filled('ring')>.98);assert(filled('ears')>.98);assert(filled('core')<.7);
 console.log('Fitted solids and local lattice passed');

@@ -37,20 +37,28 @@ import {field,ramp} from './field.js';
 import {align,seat,sizing,registerStock,blankShift,matchPressure,stockSide,cx,heel,pitched} from './registration.js';
 import {outline} from './foot-profile.js';
 import {bands} from './plantar.js';
-let preview,stock,skip=false;
+let preview,stock,skip=false,shellObject=null;
+// Solid grey before the cut, cyan after. The shell (ring + ears) is one tone darker.
+const uncut=0xa4a4aa,uncutShell=0x85858c,cutBody=0x35c3cf,cutShellColor=0x168792;
+const footView=[100,50,50,50,0,0];
 const leftSide=()=>$('footSide').value==='Left';
 const sizingNow=()=>sizing(foot.userData.scan,$('footSize').value,+$('stockLength').value);
-function previewing(){return preview&&foot&&(step===1||step===2&&(!activeFit||dirty));}
+function previewing(){return preview&&foot&&(step===0&&!$('sole').files.length||step===1||step===2&&(!activeFit||dirty));}
 function displaySole(){return previewing()?preview:soleObject;}
 function visibility(){
- if(foot)foot.visible=$('showFoot').checked;
- if(resultObject)resultObject.visible=step===5;
- if(soleObject)soleObject.visible=!(step===5&&resultObject);
+ const opacity=footView[step];
+ if(foot){foot.visible=opacity>0;Object.assign(foot.material,{opacity:opacity/100,transparent:opacity<100,depthWrite:opacity===100,needsUpdate:true});}
+ for(const button of $('footView').querySelectorAll('button')){const on=+button.value===opacity;button.setAttribute('aria-pressed',String(on));button.className=on?'signal':'';}
+ if(resultObject)resultObject.visible=step>=4;
+ if(soleObject)soleObject.visible=!(step>=4&&resultObject);
  if(preview)preview.visible=!!previewing();
- if(previewing())soleObject.visible=false;
+ if(previewing()&&soleObject)soleObject.visible=false;
+ if(shellObject)shellObject.visible=soleObject.visible;
  $('sizes').hidden=step!==1;if(step!==1)showSizes(false);
  if(cloud)cloud.visible=step>=3&&$('points').checked;
- legend.hidden=!cloud?.visible;redraw();
+ legend.hidden=!cloud?.visible;
+ soleObject?.traverse(o=>{if(o.isMesh)o.material.color.set(activeFit?cutBody:uncut);});
+ redraw();
 }
 function showSizes(open){$('sizePanel').hidden=!open;$('sizeInfo').setAttribute('aria-expanded',String(open));}
 $('sizeInfo').onclick=()=>showSizes($('sizePanel').hidden);
@@ -79,13 +87,17 @@ function go(i){
  if(i<step){for(const input of pages[step].querySelectorAll('input[id][type=number]'))if(input.value===''||!input.checkValidity())input.value=input.defaultValue;placeFoot();updateCloud();}
  step=i;pages.forEach((page,j)=>page.hidden=j!==i);
  $('points').parentElement.hidden=i<3;$('wire').parentElement.hidden=i!==5;
- $('showFoot').checked=i<=2;$('points').checked=i===3;
+ $('make').hidden=i<4;$('points').checked=i===3;
  if(i<=2)skip=false;
  document.querySelector('aside').scrollTop=0;navigation();placeFoot();fit(i===2?'side':i===1||i===3);
- status(['Choose inputs or continue with the references.','Check toe and heel clearance from Top and Side.','Cut the selected size or keep the input sole.','Check pressure alignment in kPa.','Set lattice dimensions in mm.','Generate and inspect before export.'][i]);
+ status(['Choose inputs or continue with the references.','Check toe and heel clearance from Top and Side.','Cut the selected size or keep the input sole.','Check pressure alignment in kPa.','Set lattice dimensions in mm, then generate.','Generate and inspect before export.'][i]);
+ // A skipped fit never registered the map; a fit already did.
+ if(i===3&&skip)placePressure();
+ // Show the lattice right away instead of an empty parameter page.
+ if(i>=4&&local()&&!resultObject&&!$('generate').disabled)$('generate').onclick();
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>go(i));$('next').onclick=()=>go(step+1);$('back').onclick=()=>go(step-1);
-$('showFoot').onchange=visibility;
+for(const button of $('footView').querySelectorAll('button'))button.onclick=()=>{footView[step]=+button.value;visibility();};
 function pose(){return {pitch:+$('pitch').value,dx:+$('footX').value,dy:+$('footY').value,dz:+$('footZ').value,yaw:+$('yaw').value};}
 function placeFoot(){
  if(!foot||!soleObject)return;
@@ -94,15 +106,33 @@ function placeFoot(){
  if(foot.userData.pitch!==p.pitch){foot.userData.pitch=p.pitch;foot.userData.lift=pitched(foot.userData.scan,p.pitch).lift;}
  foot.position.set(center.x+p.dx,center.y+p.dy,p.dz+foot.userData.lift);foot.rotation.set(p.pitch*Math.PI/180,0,p.yaw*Math.PI/180,'ZYX');redraw();
 }
-function fit(top=false){if(!orbit)return;const obj=step===5&&resultObject?resultObject:displaySole();if(!obj)return;const box=new THREE.Box3().setFromObject(obj);if(foot?.visible)box.expandByObject(foot);const c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()).length();orbit.target.copy(c);camera.position.copy(c).add((top==='side'?new THREE.Vector3(1,0,0):top?new THREE.Vector3(0,-.00001,1):new THREE.Vector3(1,-1,.8).normalize()).multiplyScalar(s*1.6/Math.min(1,camera.aspect)));camera.lookAt(c);orbit.update();}
-function showSole(data,ext){clearFit();dispose(soleObject);if(ext==='obj'){soleObject=new OBJLoader().parse(new TextDecoder().decode(data));soleObject.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshStandardMaterial({color:0x99999f,transparent:true,opacity:.3,side:THREE.DoubleSide});});}else{soleObject=new THREE.Mesh(new STLLoader().parse(data),new THREE.MeshStandardMaterial({color:0x99999f,transparent:true,opacity:.3,side:THREE.DoubleSide}));}scene.add(soleObject);soleReady=true;placeFoot();fit();updateCloud();}
+function fit(top=false){if(!orbit)return;const obj=step>=4&&resultObject?resultObject:displaySole();if(!obj)return;const box=new THREE.Box3().setFromObject(obj);if(foot?.visible)box.expandByObject(foot);const c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()).length();orbit.target.copy(c);camera.position.copy(c).add((top==='side'?new THREE.Vector3(1,0,0):top?new THREE.Vector3(0,-.00001,1):new THREE.Vector3(1,-1,.8).normalize()).multiplyScalar(s*1.6/Math.min(1,camera.aspect)));camera.lookAt(c);orbit.update();}
+function showSole(data,ext){
+ clearFit();dispose(soleObject);
+ soleObject=ext==='obj'?new OBJLoader().parse(new TextDecoder().decode(data)):new THREE.Mesh(new STLLoader().parse(data));
+ soleObject.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshStandardMaterial({color:uncut,roughness:.8,side:THREE.DoubleSide});});
+ scene.add(soleObject);soleReady=true;placeFoot();fit();updateCloud();
+}
 function params(){const values={};for(const id of ['resolution','cell_min','cell_max','thickness_min','thickness_max','vertical','rim','smoothing','pressure_max','cutoff','uniform','scale','rotation','offset_x','offset_y','ulcer_x','ulcer_y','ulcer_radius','ulcer_strength','reduction']){const el=$(id);if(!el.checkValidity()||el.value==='')throw Error('Invalid '+id);values[id]=Number(el.value);}values.mode=$('mode').value;values.family=$('family').value;values.mirror=$('mirror').checked;values.offload=$('offload').checked;return values;}
 function updateCloud(){
- cloud?.material.map.dispose();dispose(cloud);cloud=null;legend.hidden=true;redraw();if(!samples.length)return;
+ cloud?.material.map.dispose();dispose(cloud);cloud=null;visibility();if(!samples.length)return;
  let p;try{p=params();}catch{return;}
- const max=p.pressure_max,z=soleObject?new THREE.Box3().setFromObject(soleObject).max.z+1:20;
- cloud=field(samples,p,z);scene.add(cloud);
- legend.innerHTML=`kPa<br>${max}<div style="background:linear-gradient(to top,${ramp.join(',')})"></div>0`;visibility();
+ if(!soleObject)return;
+ cloud=field(samples,p,soleObject.userData.top??=topFaces(soleObject));scene.add(cloud);
+ legend.innerHTML=`kPa<br>${Math.round(cloud.userData.top)}<div style="background:linear-gradient(to top,${ramp.join(',')})"></div>0`;visibility();
+}
+// Upward faces only: the map is draped on the surface the foot touches.
+function topFaces(object){
+ const out=[];
+ object.traverse(o=>{
+  if(!o.isMesh)return;
+  const p=(o.geometry.index?o.geometry.toNonIndexed():o.geometry).attributes.position.array;
+  for(let i=0;i<p.length;i+=9){
+   const ax=p[i+3]-p[i],ay=p[i+4]-p[i+1],az=p[i+5]-p[i+2],bx=p[i+6]-p[i],by=p[i+7]-p[i+1],bz=p[i+8]-p[i+2];
+   const z=ax*by-ay*bx;if(z>.3*Math.hypot(ay*bz-az*by,az*bx-ax*bz,z))for(let k=0;k<9;k++)out.push(p[i+k]);
+  }
+ });
+ return new Float32Array(out);
 }
 const local=()=>$('compute').value==='local';
 let samples=[], pressureFile=null, pressureVersion=0;
@@ -176,7 +206,7 @@ reset.onclick=()=>{picker.value='';loadPressure();};
 function invalidate(){
  $('generationStatus').hidden=true;
  dispose(resultObject);resultObject=null;metadata=null;meshBlob=null;controls();$('stats').replaceChildren();$('warnings').textContent='';}
-for(const el of document.querySelectorAll('aside input:not([type=file]):not(#api):not(#consent),aside select'))el.addEventListener('change',()=>{invalidate();updateCloud();});
+for(const el of document.querySelectorAll('aside input:not([type=file]):not(#api):not(#consent),aside select'))el.addEventListener('change',()=>{invalidate();updateCloud();if(step>=4)status('Settings changed. Press Generate lattice to update.');});
 function applyRegistration(values){
  for(const [id,value] of Object.entries(values))$(id).value=value;
  invalidate();updateCloud();fit(true);redraw();
@@ -252,7 +282,7 @@ $('generate').onclick=async()=>{
  g=new STLLoader().parse(await meshBlob.arrayBuffer());
  }
  metadata.footPose=pose();if(activeFit)metadata.plantarFit=activeFit;
- resultObject=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xc5c5cd,roughness:.55,metalness:.2,wireframe:$('wire').checked}));scene.add(resultObject);fit();
+ resultObject=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:cutBody,roughness:.7,metalness:0,wireframe:$('wire').checked}));scene.add(resultObject);fit();
  for(const [key,val] of Object.entries({triangles:metadata.triangles,watertight:metadata.watertight,components:metadata.components,'volume mm^3':metadata.volume_mm3===null?'n/a':Math.round(metadata.volume_mm3),...(metadata.relative_density?{'solid fraction':Math.round(100*metadata.relative_density)+'%'}:{})})){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=String(val);$('stats').append(dt,dd);}
  $('warnings').textContent=metadata.warnings.join('\n');status('Mesh ready. Export STL + parameters, and inspect before fabrication.');
  }catch(e){status('Generation error: '+e.message);}finally{busy=false;for(const el of document.querySelectorAll('aside input,aside select'))el.disabled=false;controls();}
@@ -289,7 +319,7 @@ import {mountCamera} from './foot-camera.js';
 import {cleanScan} from './plantar.js';
 mountCamera($('reference'),outputMesh);
 function clearFit(){
- activeFit=activeShell=null;dirty=false;
+ activeFit=activeShell=null;dirty=false;dispose(shellObject);shellObject=null;
  clearFitButtons();
  $('footInfo').textContent='';
 }
@@ -301,7 +331,7 @@ $('plantarPanel').onchange=$('footPanel').onchange=()=>{
 function clearFitButtons(){$('blankSTL').disabled=$('cleanSTL').disabled=true;}
 async function loadFoot(file,sample=true){
  const fixedSample=!file&&sample&&$('footSide').value==='Right fixed';
- $('pitch').value=0;$('meshDepth').value=$('meshDepth').defaultValue;$('footSize').value='auto';$('stockLength').value='';
+ $('pitch').value=$('pitch').defaultValue;$('meshDepth').value=$('meshDepth').defaultValue;$('footSize').value='auto';$('stockLength').value='';
  loading++;dispose(foot);foot=footSource=null;controls();
  try{
   if(file?.size>40*1024*1024)throw Error('Foot mesh exceeds 40 MB.');
@@ -319,7 +349,7 @@ async function loadFoot(file,sample=true){
   footSource={parts,name:file?.name||(reference?'reference (cm to mm)':'sample '+$('footSide').value)};
   $('toeAxis').value=reference?'-Y':fixedSample?'+X':'auto';if(reference)$('footSide').value='Right';
   for(const input of $('pose').querySelectorAll('input'))input.value=0;
-  previewFoot();if(activeFit)dirty=true;invalidate();fit();status('Inspect the foot and sole before continuing.');
+  previewFoot();autoPose();if(activeFit)dirty=true;invalidate();fit();status('Inspect the foot and sole before continuing.');
  }catch(e){status(e.message);}finally{loading--;controls();}
 }
 function previewFoot(){
@@ -336,7 +366,7 @@ $('footSide').onchange=()=>{if(!$('footMesh').files.length)loadFoot(null,true);}
 $('defaultFoot').onclick=()=>{$('footMesh').value='';loadFoot(null,true);};
 $('pose').oninput=()=>{placeFoot();if(activeFit){dirty=true;clearFitButtons();$('footInfo').textContent='Apply fit again after moving the foot.';}invalidate();};
 $('pitch').oninput=()=>$('pose').oninput();
-$('resetPose').onclick=()=>{$('pitch').value=0;$('meshDepth').value=$('meshDepth').defaultValue;refreshSize();for(const el of $('pose').querySelectorAll('input'))el.value=0;$('pose').oninput();};
+$('resetPose').onclick=()=>{$('pitch').value=$('pitch').defaultValue;$('autoAlign').onclick();};
 for(const id of ['toeAxis','weldGrid'])$(id).onchange=()=>{try{previewFoot();}catch(e){status(e.message);}controls();};
 async function sampleScan(left){
  const fixed=$('footSide').value==='Right fixed';
@@ -374,6 +404,7 @@ $('useFoot').onclick=async()=>{
   const size=outputMesh(fit.positions,'use','fitted');
   activeFit={...settings,selected:fit.selected,stockLength:fit.stockLength,scanLength:scan.length,scanWidth:scan.width,axis:scan.axis,removed:scan.removed,thinnest:cut.thinnest,pierced:cut.pierced};
   activeShell=cutShell.positions;
+  shellObject=solidMesh(activeShell.slice(),cutShellColor,true);scene.add(shellObject);
   $('cleanSTL').onclick=()=>outputMesh(scan.mesh,'clean','clean-foot');
   $('blankSTL').onclick=()=>download($('sole').files[0],'fitted-sole.stl');
   $('blankSTL').disabled=$('cleanSTL').disabled=false;
@@ -442,13 +473,25 @@ for(const size of Object.keys(bands)){
  const button=document.createElement('button');button.style.display='block';button.style.width='100%';button.value=button.textContent=size;
  button.onclick=()=>{$('stockLength').value='';$('footSize').value=size;$('footPanel').onchange();};$('sizes').append(button);
 }
+// The shell's outer wall lies on the sole's surface: pull it forward so it shows.
+function solidMesh(source,color,front){
+ let g=source;
+ if(!g.isBufferGeometry){g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(source,3));g.computeVertexNormals();}
+ return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.8,side:THREE.DoubleSide,polygonOffset:front,polygonOffsetFactor:-1,polygonOffsetUnits:-4}));
+}
+// Position, yaw and base height for the tilt in the Pitch field (3 deg forward by default).
+function autoPose(){
+ if(!stock||!foot)return;
+ const size=sizingNow(),values=align(foot.userData.scan,stock,size,leftSide());
+ const depth=seat(foot.userData.scan,preview.children[0].geometry.attributes.position.array,size,leftSide(),{...values,pitch:+$('pitch').value});
+ if(depth!==null)values.meshDepth=depth;
+ for(const [id,value] of Object.entries(values))$(id).value=value;
+ refreshSize();placeFoot();
+}
 $('autoAlign').onclick=()=>{
  if(!stock||!foot)return status('260805 preview or scan unavailable.');
  try{
-  const size=sizingNow(),values=align(foot.userData.scan,stock,size,leftSide());
-  Object.assign(values,seat(foot.userData.scan,preview.children[0].geometry.attributes.position.array,size,leftSide(),values));
-  for(const [id,value] of Object.entries(values))$(id).value=value;
-  refreshSize();$('pose').oninput();fit(true);status('Check heel, arch and toe clearance from Side.');
+  autoPose();$('pose').oninput();fit(true);status('Check heel, arch and toe clearance from Side.');
  }catch(e){status(e.message);}
 };
 async function loadPreview(){
@@ -469,9 +512,9 @@ async function loadPreview(){
     }
    }
    g.translate(-stock.center,-stock.min-stock.length/2,-stock.bottom);
-   group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x939399,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide})));
+   group.add(solidMesh(g,group.children.length?uncutShell:uncut,group.children.length>0));
   }
-  preview=group;scene.add(preview);refreshSize();
+  preview=group;scene.add(preview);refreshSize();autoPose();
  }catch(e){stock=null;status(e.message);}finally{loading--;controls();}
 }
 Promise.all([$('reference').onclick(),loadFoot(),loadPreview()]).then(()=>{if(soleReady&&foot)fit();});

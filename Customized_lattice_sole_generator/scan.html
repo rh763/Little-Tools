@@ -27,13 +27,13 @@
 <label>Pressure CSV / x,y,z,kPa<input id="pressure" type="file" accept=".csv"></label><p class="hint"></p>
 </section>
 <section id="alignment" hidden><h2 class="tab">02 / foot relative to sole</h2>
-<p class="hint">260805 sole + shell / uniform scale. Pick a size on the right. Auto-align centres the foot and matches its tilt and base height to the sole's top surface; refine from Top and Side.</p><button id="autoAlign" class="signal">Auto-align</button><p id="fitReadout" class="hint"></p>
+<p class="hint">260805 sole + shell / uniform scale. Pick a size on the right. The foot leans 3 deg forward. Auto-align runs on load: it centres the foot and sets the base height for that tilt; refine from Top and Side.</p><button id="autoAlign" class="signal">Auto-align</button><p id="fitReadout" class="hint"></p>
 <div id="pose" class="pairs">
 <label>X / mm<input type="number" id="footX" step="0.5" min="-200" max="200" value="0" required></label>
 <label>Y / mm<input type="number" id="footY" step="0.5" min="-400" max="400" value="0" required></label>
 <label>Z / mm<input type="number" id="footZ" step="0.5" min="-100" max="100" value="0" required></label>
 <label>Yaw / deg<input type="number" id="yaw" step="0.5" min="-360" max="360" value="0" required></label></div>
-<label>Pitch / deg (+ lifts toes)<input form="none" type="number" id="pitch" min="-15" max="15" step="0.1" value="0"></label>
+<label>Pitch / deg (-3 = 3 forward, toes down)<input form="none" type="number" id="pitch" min="-15" max="15" step="0.1" value="-3"></label>
 <button id="resetPose">Reset alignment</button>
 <div id="footPanel">
 <p class="hint">Optional single foot STL or OBJ in mm, level floor, Z up. Samples use raw scans unless Right fixed is selected. Grid reduction is approximate, not a reconstruction of the scanner software. Upload the actual side selected below. Scan stays local.</p>
@@ -63,14 +63,14 @@
 <label class="check"><input id="mirror" type="checkbox"> Mirror pressure X</label>
 <div class="pairs"><button type="button" id="matchPressure" class="signal">Match to foot</button><button type="button" id="centerPressure">Center on sole</button><button type="button" id="resetPressure">Reset transform</button></div>
 <p class="hint">Match compares the loaded area with the contact area of the scan and sets side, scale, rotation and offset. It runs after each fit. Center shifts the positive-pressure bounds to the sole center without resizing. Check heel, toes and left/right in Top view.</p>
-<p class="hint">Mirror -> rotate / scale about world origin -> translate. Continuous Gaussian preview / before offloading. Minimum display blur 4 mm. Red saturates at Maximum.</p>
+<p class="hint">Mirror -> rotate / scale about world origin -> translate. Continuous Gaussian preview / before offloading. Minimum display blur 4 mm. Red marks the smoothed peak, or Maximum if lower; the legend shows the value in kPa.</p>
 <div class="pairs"><label>Maximum / kPa<input id="pressure_max" type="number" min="1" max="5000" value="264.64" step="0.01"></label><label>Cutoff / %<input id="cutoff" type="number" min="0" max="99" value="3"></label><label>Smoothing / mm<input id="smoothing" type="number" min="0" max="20" value="5" step="0.5"></label></div>
 </section>
 <section hidden><h2 class="tab">05 / lattice & boundary</h2>
 <label>Sheet TPMS<select id="family"><option value="gyroid">Gyroid</option><option value="diamond">Diamond</option><option value="primitive">Primitive</option></select></label>
 <div class="pairs"><label>Cell min / mm<input id="cell_min" type="number" min="4" max="30" value="7" step="0.5"></label><label>Cell max / mm<input id="cell_max" type="number" min="4" max="30" value="15" step="0.5"></label><label>Wall min / mm<input id="thickness_min" type="number" min="0.4" max="5" value="0.75" step="0.05"></label><label>Wall max / mm<input id="thickness_max" type="number" min="0.4" max="5" value="2.5" step="0.05"></label><label>Bottom wall add / mm<input id="vertical" type="number" min="0" max="2" value="0.5" step="0.1"></label><label>Rim width / mm<input id="rim" type="number" min="0" max="8" value="2" step="0.5"></label></div>
 <p class="hint">Higher pressure -> thicker walls and smaller periods. Integrated phase approximation.</p>
-<label class="check"><input id="solid_ears" type="checkbox"> Solid ears (no lattice inside)</label><p id="boundaryNote" class="hint"></p>
+<label class="check"><input id="solid_ears" type="checkbox" checked> Solid ears (no lattice inside)</label><p id="boundaryNote" class="hint"></p>
 <h2 class="tab">Optional / offloading approximation</h2>
 <label class="check"><input id="offload" type="checkbox"> Radial pressure subtraction</label>
 <div class="pairs"><label>Centre X / mm<input id="ulcer_x" type="number" min="-1000" max="1000" value="42.755" step="0.001"></label><label>Centre Y / mm<input id="ulcer_y" type="number" min="-1000" max="1000" value="165.264" step="0.001"></label><label>Support radius / mm<input id="ulcer_radius" type="number" min="1" max="80" value="20"></label><label>Strength / 0-1<input id="ulcer_strength" type="number" min="0" max="1" value="1" step="0.1"></label></div>
@@ -81,16 +81,17 @@
 <p class="hint">Smaller mm = finer / slower. 8 million voxel cap. Coarse samples can erase thin walls; inspect in a slicer before printing.</p>
 <div id="permission" hidden><label class="check"><input id="consent" type="checkbox"> I agree to send inputs to the selected engine</label>
 <p class="hint">Uploads/results are held in server memory, expire 15 minutes after completion, and can be deleted. Do not use identifiable participant data on an unapproved public service.</p>
-</div><button id="cancel" hidden>Cancel local generation</button>
-<button id="generate" class="signal" disabled>Generate mesh</button>
-<output id="generationStatus" class="hint" hidden></output>
+</div>
 <div class="pairs"><button id="stl" disabled>Download STL</button><button id="json" disabled>Parameters JSON</button></div><button id="delete" disabled>Delete server result</button>
 <dl id="stats"></dl><p id="warnings" class="note"></p>
 </section>
+<div id="make" hidden><button id="cancel" hidden>Cancel local generation</button>
+<button id="generate" class="signal" disabled>Generate lattice</button>
+<output id="generationStatus" class="hint" hidden></output></div>
 <div class="pairs flow"><button id="back" disabled>Back</button><button id="next" class="signal" disabled>Continue</button></div>
 </aside><div class="view"><canvas id="gl" aria-label="3D sole preview"></canvas>
 <div class="status" id="status" role="status" aria-live="polite">Connect the engine, or upload a sole for local preview.</div>
-<div id="sizes" hidden style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#fff;padding:6px;border-radius:10px"><button type="button" id="sizeInfo" class="qi" aria-label="Size chart" title="Size chart" aria-expanded="false" aria-controls="sizePanel">i</button></div><div class="vtop"><button id="fit">Fit</button><button id="top">Top</button><button id="side">Side</button><label class="check"><input id="showFoot" type="checkbox" checked> Foot</label><label class="check" hidden><input id="points" type="checkbox"> Pressure</label><label class="check" hidden><input id="wire" type="checkbox"> Wire</label></div>
+<div id="sizes" hidden style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#fff;padding:6px;border-radius:10px"><button type="button" id="sizeInfo" class="qi" aria-label="Size chart" title="Size chart" aria-expanded="false" aria-controls="sizePanel">i</button></div><div class="vtop"><button id="fit">Fit</button><button id="top">Top</button><button id="side">Side</button><span id="footView" role="group" aria-label="Foot opacity">Foot <button type="button" value="0">0%</button><button type="button" value="50">50%</button><button type="button" value="100">100%</button></span><label class="check" hidden><input id="points" type="checkbox"> Pressure</label><label class="check" hidden><input id="wire" type="checkbox"> Wire</label></div>
 <div id="sizePanel" role="region" aria-label="Size chart" hidden>
 <button type="button" id="sizeClose">Close</button><h2>Size chart</h2>
 <table><caption>Sizes in this tool</caption>
