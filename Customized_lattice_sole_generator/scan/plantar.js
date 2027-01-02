@@ -53,7 +53,7 @@ export function cleanScan(parts,axis='auto',mirror=false,grid=0.01){
 }
 
 // Vertical ray minima on a regular grid avoid weighting by scanner tessellation density.
-function plantar({mesh:p,length,width},sigma,limit){
+export function plantar({mesh:p,length,width},sigma,limit){
  const h=1.5,n=Math.ceil(width/h)+1,m=Math.ceil(length/h)+1;
  const z=new Float32Array(n*m).fill(Infinity);
  for(let i=0;i<p.length;i+=9){
