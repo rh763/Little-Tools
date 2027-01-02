@@ -60,7 +60,7 @@ function pressure(rows,p,n,m,x0,y0,h){
  }
  return q;
 }
-function generate(t,rows,p){
+function generate(t,rows,p,cut){
  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x),h=p.resolution;
  if(!t.length||t.length%9||t.length>4500000)throw Error('Expected 1-500000 triangles.');
  for(let i=0;i<t.length;i++){const j=i%3;lo[j]=Math.min(lo[j],t[i]);hi[j]=Math.max(hi[j],t[i]);}
@@ -72,6 +72,16 @@ function generate(t,rows,p){
  // Tiny independent offsets avoid rays exactly on triangle edges.
  const [x0,y0,z0]=lo.map((x,i)=>x-(2-[.000137,.000291,.000173][i])*h);
  const hits=columns(t,n,m,x0,y0,h),q=pressure(rows,p,n,m,x0,y0,h);
+ if(cut){
+  let changed=false;
+  for(let i=0;i<N;i++)if(hits[i]){
+   const cap=cut(x0+i%n*h,y0+Math.floor(i/n)*h),a=hits[i];
+   if(cap<a[a.length-1])changed=true;
+   while(a.length&&a[a.length-2]>=cap)a.length-=2;
+   if(a.length)a[a.length-1]=Math.min(cap,a[a.length-1]);
+  }
+  if(!changed)throw Error('No intersection. Lower the contact level.');
+ }
  const row=new Float64Array(m),col=new Float64Array(n),tau=2*Math.PI;
  const cell=new Float32Array(N),sx=cell.slice(),cx=cell.slice(),sy=cell.slice(),cy=cell.slice();
  for(let i=0;i<N;i++){
@@ -100,8 +110,8 @@ function generate(t,rows,p){
    }
   }
   // Two-pass chamfer distance for the horizontal rim.
-  for(let i=n;i<N-n;i++)if(d[i])d[i]=Math.min(d[i-1]+1,d[i-n]+1,d[i-n-1]+Math.SQRT2,d[i-n+1]+Math.SQRT2);
-  for(let i=N-n-1;i>=n;i--)if(d[i]){
+  if(!cut)for(let i=n;i<N-n;i++)if(d[i])d[i]=Math.min(d[i-1]+1,d[i-n]+1,d[i-n-1]+Math.SQRT2,d[i-n+1]+Math.SQRT2);
+  if(!cut)for(let i=N-n-1;i>=n;i--)if(d[i]){
    d[i]=Math.min(d[i],d[i+1]+1,d[i+n]+1,d[i+n-1]+Math.SQRT2,d[i+n+1]+Math.SQRT2);
    const angle=tau*(z-lo[2])/cell[i],s=Math.sin(angle),c=Math.cos(angle);
    const f=p.family==='gyroid'?sx[i]*cy[i]+sy[i]*c+s*cx[i]:p.family==='primitive'?cx[i]+cy[i]+c:
@@ -139,7 +149,9 @@ function generate(t,rows,p){
 }
 self.onmessage=async({data:{triangles,rows,p}})=>{
  try{
-  let {positions,indices}=generate(triangles,rows,p);
+  const cut=p.scan?(await import('./registration.js')).cutter(p.scan,p.settings):null;
+  let {positions,indices}=generate(triangles,rows,p,cut);
+  if(cut)return self.postMessage({positions,indices},[positions.buffer,indices.buffer]);
   const before=indices.length/3;
   if(p.reduction){
    self.postMessage({progress:'Simplifying'});
