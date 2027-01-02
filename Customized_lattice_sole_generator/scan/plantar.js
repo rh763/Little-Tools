@@ -53,7 +53,8 @@ export function cleanScan(parts,axis='auto',mirror=false,grid=0.01){
 }
 
 // Vertical ray minima on a regular grid avoid weighting by scanner tessellation density.
-export function plantar({mesh:p,length,width},sigma,limit){
+// slope: forward tilt of the foot. Rise and clamping are measured from that tilted plane.
+export function plantar({mesh:p,length,width},sigma,limit,slope=0){
  const h=1.5,n=Math.ceil(width/h)+1,m=Math.ceil(length/h)+1;
  const z=new Float32Array(n*m).fill(Infinity);
  for(let i=0;i<p.length;i+=9){
@@ -67,11 +68,12 @@ export function plantar({mesh:p,length,width},sigma,limit){
    }
   }
  }
+ if(slope)for(let i=0;i<z.length;i++)z[i]-=slope*(Math.floor(i/n)*h-length/2);
  const valid=z.filter(Number.isFinite).sort(),base=valid[Math.floor(valid.length*.02)];
  const contact=valid.filter(v=>v<=base+30);
  if(contact.length*h*h<width*length*.32)throw Error('Insufficient plantar coverage. Check Z up and rescan the underside.');
  const radius=Math.ceil(3*sigma/h);
- return (x,y)=>{
+ const relief=(x,y)=>{
   x=(x+width/2)/h;y/=h;
   let sum=0,weight=0;
   for(let j=Math.max(0,Math.floor(y)-radius);j<=Math.min(m-1,y+radius);j++){
@@ -84,6 +86,8 @@ export function plantar({mesh:p,length,width},sigma,limit){
   // Fade unsupported margins to the flat stock rather than extrapolating steep sides.
   return sum/Math.max(weight,0.1*(sigma/h)**2);
  };
+ relief.base=base;
+ return relief;
 }
 
 export function fitBlank(scan,template,{size='auto',left=false,depth=16,sigma=7,limit=16,stock=0,dx=0,dy=0,dz=0,yaw=0}={}){
